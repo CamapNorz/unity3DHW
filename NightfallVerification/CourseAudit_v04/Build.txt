@@ -1,0 +1,2 @@
+Built Assets/Nightfall/Lessons/Generated/Nightfall_v04.unity
+Six-deck curriculum integration. Prior scenes and resources retained.

@@ -1,0 +1,17 @@
+Nightfall v03 validation
+45 of 45 Play Mode checks passed.
+Runtime-errors-v03.txt is empty (0 bytes).
+
+New checks cover: perspective camera, a 49-chunk terrain pool, travel
+beyond the original +/-24 boundary, 20 jumps to large positive/negative
+world coordinates, regeneration on return, relative enemy spawning and
+recycling, movement animation state, changing leg bone rotations,
+blending to idle, and the animated mesh remaining attached to its actor.
+The combat, upgrade, chest, pause, death, victory and restart checks passed.
+
+Unity Game view inspected visually: perspective size differences,
+foreground/background props, floor continuity, shadows and distance fog.
+Start button clicked successfully. The v03 scene is saved separately.
+Terrain decorations are visual scenery without obstacle physics.
+Final boss timing was checked by advancing the timer rather than a
+complete five-minute balance playtest.

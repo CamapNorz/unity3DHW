@@ -1,0 +1,34 @@
+PASS Scene references and three enemy archetypes
+PASS Player has renderable character mesh
+PASS Enemy mesh Warrok W Kurniawan_Zombie Walk_v02
+PASS Enemy mesh Vampire A Lusth_Zombie Run_v02
+PASS Enemy mesh Mutant_Zombie Running_v02
+PASS Welcome state
+PASS Start run
+PASS Player movement
+PASS Arena bounds
+PASS Pause freezes timer
+PASS Resume
+PASS Damage and invulnerability
+PASS Heal cap
+PASS Enemy pursues player
+PASS Automatic weapon creates projectile
+PASS Projectile collision kills enemy
+PASS Enemy drops soul pickup
+PASS Pickup collects experience
+PASS Level up pauses and offers choice
+PASS Three distinct upgrades
+PASS Upgrade CRIMSON BOLT
+PASS Upgrade RAPID CAST
+PASS Upgrade FORKED SPELL
+PASS Upgrade SWIFT STEP
+PASS Upgrade SOUL MAGNET
+PASS Upgrade BLOOD WARD
+PASS Upgrade RESTORATION
+PASS Blood ward damages nearby enemy
+PASS Relic chest heals and collects
+PASS Final boss spawns at five minutes
+PASS Boss defeat wins run
+PASS Player death ends run
+PASS No runtime errors during verification
+PASS Restart reloads clean welcome state

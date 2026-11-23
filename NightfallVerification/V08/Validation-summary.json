@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-23",
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v08.unity",
+  "teachingSlides": 40,
+  "checks": {
+    "course1123": {
+      "report": "Course1123-20261123-115307.txt",
+      "pass": 23,
+      "fail": 0,
+      "complete": true
+    },
+    "battle": {
+      "report": "PlayMode-20261123-115535.txt",
+      "pass": 87,
+      "fail": 0,
+      "complete": true
+    },
+    "arsenal": {
+      "report": "Arsenal-20261123-115608.txt",
+      "pass": 48,
+      "fail": 0,
+      "complete": true
+    },
+    "course1109": {
+      "report": "Course1109-20261123-115639.txt",
+      "pass": 34,
+      "fail": 0,
+      "complete": true
+    }
+  },
+  "totalPass": 192,
+  "totalFail": 0,
+  "visualGallery": "UI-20261123-115706",
+  "visualReview": "Spell, basic-stat, pending-count and result-priority states inspected in actual Unity captures.",
+  "limitations": [
+    "UI gallery uses controlled EXP and death.",
+    "90-second boundary uses an injected starting time; boss trigger uses shortened timing.",
+    "No full five-minute endurance run, physical gamepad or standalone build verification."
+  ]
+}

@@ -1,0 +1,1 @@
+Actual Unity UI states with controlled EXP gain and player death for visual verification; not a full survival run.

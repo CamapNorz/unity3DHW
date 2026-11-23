@@ -1,0 +1,90 @@
+NIGHTFALL curriculum regression verification
+2026-11-02T12:41:51
+PASS Session and GameManager initialized
+PASS Welcome freezes gameplay
+PASS Player starts with 100 health
+PASS Enemy pool prewarms 30 inactive enemies
+PASS Two projectile templates prewarm distinct pools
+PASS Ground allocates 49 tiles including preload ring
+PASS Combat bounds exclude the preload ring
+PASS Every loaded tile has exactly one active obstacle
+PASS All three obstacle prefabs appear
+PASS Obstacles have solid colliders
+PASS Player starts at level 1 with 0/5 EXP
+PASS Native Canvas PlayerHUD is connected
+PASS HP and EXP sliders are read-only normalized values
+PASS Slider fill geometry has no fixed-width overflow
+PASS Animator uses only C# state switching without parameters or transitions
+PASS Perspective view retained
+PASS Player Animator contains Idle and Run
+PASS Animated character retains human scale
+PASS Start enters playable state
+PASS Actual player velocity activates Run state
+PASS Generic animation moves actual player leg bone
+PASS W+D input moves player on XZ plane
+PASS Diagonal movement stays normalized at current configured speed
+PASS CharacterController stays grounded
+PASS Stopping input returns to Idle animation
+PASS Pause freezes timer and movement
+PASS Resume restores gameplay
+PASS CharacterController is physically blocked by solid obstacle
+PASS Enemy spawn restores full health
+PASS Active enemy registers with GameManager
+PASS Rigidbody enemy pursues player
+PASS Moving enemy plays Run animation
+PASS Animated enemy retains human scale
+PASS Enemy stopped velocity switches to Idle
+PASS WeaponSlot autonomously acquires target and fires
+PASS Actual projectile collision kills and recycles enemy
+PASS Enemy death unregisters from manager
+PASS Actual projectile kill grants exactly one EXP (actual 1/5, level 1)
+PASS Enemy collider contact damages CharacterController player
+PASS Contact attack observes cooldown
+PASS Player HP slider reflects contact damage
+PASS Manual recycle disables enemy
+PASS Non-death recycle grants no EXP
+PASS Five kills give level 2 and 0/6 EXP without duplicate subscriptions
+PASS Level gain opens three-choice upgrade
+PASS EXP level-up upgrades weapon fire rate
+PASS Eleven kills give level 3 and 0/7 EXP
+PASS Restoration upgrade heals player
+PASS EXP slider resets to zero at exact level boundary
+PASS Pooled enemy spawns with a full health bar
+PASS Enemy world-space health bar tracks nonlethal damage
+PASS Enemy health bar faces camera
+PASS Repeated spawn/death reuses prewarmed enemies
+PASS Same damaged enemy instance returns from pool at full health
+PASS Same recycled enemy resets Rigidbody velocity
+PASS Same recycled enemy resets attack cooldown
+PASS Projectile pool lends template instance
+PASS Projectile lifetime returns instance to pool
+PASS Reused projectile resets lifetime and active state
+PASS Projectile impact on solid obstacle returns it to pool
+PASS Overlapping cells keep their tile and obstacle position when crossing boundary
+PASS Returning to released world cell restores deterministic obstacle type and position
+PASS Repeated travel keeps tile and per-prefab obstacle caches bounded
+PASS Crossing tiles updates ground center
+PASS Crossing tiles reuses preloaded ground pool
+PASS Recentered ground retains collider support
+PASS Camera follows player after tile crossing
+PASS Level reward offers three distinct choices 0
+PASS Retained NIGHTFALL upgrade 0
+PASS Level reward offers three distinct choices 2
+PASS Retained NIGHTFALL upgrade 2
+PASS Level reward offers three distinct choices 3
+PASS Retained NIGHTFALL upgrade 3
+PASS Level reward offers three distinct choices 4
+PASS Retained NIGHTFALL upgrade 4
+PASS Level reward offers three distinct choices 5
+PASS Retained NIGHTFALL upgrade 5
+PASS Blood ward damages through EnemyUnit
+PASS Chest heals without granting duplicate kill EXP
+PASS CameraFollow preserves configured angle
+PASS EnemySpawner produces recurring batches around player
+PASS Enemy generation respects pool capacity
+PASS Five-minute trigger creates Night Lord (shortened timer)
+PASS Defeating boss enters victory
+PASS No runtime errors during curriculum verification
+PASS v06 restart restores welcome, health and experience
+PASS v06 defeat state and native result screen
+COMPLETE

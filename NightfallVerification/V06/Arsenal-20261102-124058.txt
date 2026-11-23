@@ -1,0 +1,50 @@
+Arsenal gameplay verification
+PASS Fourteen upgrade ranks and arsenal attached to v06
+PASS Three native skill controls created
+PASS Welcome rejects skill casts
+PASS Expanded pool offers three distinct valid choices 7
+PASS New upgrade text fits 7
+PASS Native choice unlocks new upgrade 7
+PASS Expanded pool offers three distinct valid choices 8
+PASS New upgrade text fits 8
+PASS Native choice unlocks new upgrade 8
+PASS Expanded pool offers three distinct valid choices 9
+PASS New upgrade text fits 9
+PASS Native choice unlocks new upgrade 9
+PASS Expanded pool offers three distinct valid choices 10
+PASS New upgrade text fits 10
+PASS Native choice unlocks new upgrade 10
+PASS Expanded pool offers three distinct valid choices 11
+PASS New upgrade text fits 11
+PASS Native choice unlocks new upgrade 11
+PASS Expanded pool offers three distinct valid choices 12
+PASS New upgrade text fits 12
+PASS Native choice unlocks new upgrade 12
+PASS Expanded pool offers three distinct valid choices 13
+PASS New upgrade text fits 13
+PASS Native choice unlocks new upgrade 13
+PASS Skill power, range and duration passives change actual combat values
+PASS Bloodmoon burst damages multiple nearby enemies
+PASS Cooldown rejects repeated burst without extra damage
+PASS Thunder lance pierces aligned enemies and excludes off-axis target
+PASS Eclipse field starts successfully
+PASS Cosmetic effect budget preserves persistent gameplay fields
+PASS Pause freezes cooldown, field damage and rejects casting
+PASS Eclipse field applies repeated damage ticks
+PASS Chain lightning damages multiple distinct targets
+PASS Frost pulse damages and applies movement slow
+PASS Meteor telegraph does not cause damage early
+PASS Meteor impact applies delayed area damage
+PASS Reaper crescent applies directional area damage
+PASS Frost slow expires without permanently changing speed
+PASS Skill becomes usable again after its cooldown
+PASS Upgrade digit selects reward without leaking into skill cast
+PASS Combat digit 2 dispatches the actual skill through Input System
+PASS Unlocked attacks fire from the automatic scheduler
+PASS Max-rank new upgrades are removed from random offers
+PASS Pooled enemies reset any previous slow
+PASS Transient spell geometry cleans itself up after combat
+PASS Battle skill names and cooldown labels fit
+PASS Defeat rejects skill casts
+PASS No runtime errors during arsenal verification
+COMPLETE

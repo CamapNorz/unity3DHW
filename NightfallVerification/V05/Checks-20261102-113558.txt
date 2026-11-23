@@ -1,0 +1,18 @@
+Navigation and native interface checks
+PASS Native canvas and start control created
+PASS Welcome pauses gameplay
+PASS Native course HP and EXP sliders preserved
+PASS Traditional Chinese glyphs available
+PASS Welcome text fits its layout
+PASS Start button enters unobstructed battle HUD
+PASS Direct clear pursuit skips grid search work
+PASS A-star plans around both edges of a blocking wall
+PASS Smoothed path does not cut obstacle corners and search is bounded
+PASS Rigidbody enemy physically rounds a long wall (remaining 1.16m)
+PASS Enemy exits the outside of a U-shaped obstacle and enters its opening (remaining 1.15m)
+PASS Enemy passes a narrow walkable corridor (remaining 1.17m)
+PASS Moving target triggers replanning without teleporting enemy
+PASS Unreachable enclosure returns a bounded failure
+PASS Newly streamed obstacles invalidate shared occupancy cache
+METRIC 40 shared-grid queries: 3.4 ms
+PASS Repeated path queries stay within a bounded CPU budget

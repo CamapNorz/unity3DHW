@@ -1,0 +1,1 @@
+v06: fourteen upgrades, four new automatic attacks, three innate skills, native cooldown UI and shared spell effects. Earlier scenes preserved.

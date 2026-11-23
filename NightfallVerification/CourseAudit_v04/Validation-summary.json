@@ -1,0 +1,14 @@
+{
+  "Scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v04.unity",
+  "SourceDecks": 6,
+  "SourceSlides": 240,
+  "FeatureGroups": 28,
+  "Report": "PlayMode-20261019-091713.txt",
+  "Passed": 87,
+  "Failed": 0,
+  "Complete": true,
+  "RuntimeErrors": 0,
+  "Verification": "Actual Unity Play Mode; Input System, 3D Physics, animation bones and native UI",
+  "TimerLimit": "Boss timer shortened for verification; no full five-minute endurance claim",
+  "PriorArtifacts": "Retained"
+}

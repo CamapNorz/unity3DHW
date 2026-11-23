@@ -1,0 +1,226 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEditor;
+using UnityEngine.UI;
+
+namespace Nightfall.Lessons
+{
+    public sealed class LessonVerification : MonoBehaviour
+    {
+        string Path;
+        public string OutputFolder="NightfallVerification/CourseAudit_v04";
+        public string RestartKey="NightfallLessonRestart";
+        int passed,failed;
+        int errors;
+        void OnEnable(){Application.logMessageReceived+=Capture;}
+        void OnDisable(){Application.logMessageReceived-=Capture;}
+        void Capture(string message,string stack,LogType type){if(type!=LogType.Error&&type!=LogType.Exception&&type!=LogType.Assert)return;errors++;if(Path!=null)File.AppendAllText(Path.Replace("PlayMode-","Errors-"),message+"\n"+stack+"\n");}
+        void Check(bool ok,string name) { if(ok)passed++;else failed++;File.AppendAllText(Path,(ok?"PASS ":"FAIL ")+name+"\n"); }
+        IEnumerator Start()
+        {
+            Path=OutputFolder+"/PlayMode-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt"; SessionState.SetString("NightfallLessonReport",Path); File.WriteAllText(Path,"NIGHTFALL curriculum regression verification\n"+DateTime.Now.ToString("s")+"\n");
+            var s=LessonSession.Instance;var gm=GameManager.Instance;
+            s.VerificationRun=true;
+            Check(s && gm,"Session and GameManager initialized");
+            yield return null;
+            Check(s.State==LessonSession.Phase.Welcome && Time.timeScale==0,"Welcome freezes gameplay");
+            Check(s.player.CurrentHealth==100,"Player starts with 100 health");
+            Check(gm.GetEnemyPool().CreatedCount==30 && gm.GetEnemyPool().AvailableCount==30,"Enemy pool prewarms 30 inactive enemies");
+            Check(s.weapons.Length==2 && gm.GetProjectilePool().CreatedCount==48,"Two projectile templates prewarm distinct pools");
+            var ground=FindAnyObjectByType<InfiniteGroundController>();
+            Check(ground.LoadedTileCount==49 && ground.TotalTileCount==49,"Ground allocates 49 tiles including preload ring");
+            ground.TryGetActiveGroundBounds(out Bounds initialBounds);
+            Check(initialBounds.size.x==80,"Combat bounds exclude the preload ring");
+            var nodes=ground.GetComponentsInChildren<GroundObstacleNode>();
+            var activeObstacles=nodes.SelectMany(n=>n.transform.Cast<Transform>()).Where(t=>t.gameObject.activeSelf).ToArray();
+            Check(nodes.Length==49 && activeObstacles.Length==49,"Every loaded tile has exactly one active obstacle");
+            Check(activeObstacles.Select(t=>t.name).Distinct().Count()==3,"All three obstacle prefabs appear");
+            Check(activeObstacles.All(t=>t.GetComponent<Collider>() && !t.GetComponent<Collider>().isTrigger),"Obstacles have solid colliders");
+            Check(s.player.Level==1 && s.player.CurrentExperience==0 && s.player.RequiredExperience==5,"Player starts at level 1 with 0/5 EXP");
+            var nativeHUD=FindAnyObjectByType<PlayerHUD>();
+            Check(nativeHUD && nativeHUD.GetComponentInParent<Canvas>(),"Native Canvas PlayerHUD is connected");
+            var sliders=nativeHUD.GetComponentsInChildren<Slider>();
+            Check(sliders.Length==2 && sliders.All(v=>!v.interactable && v.minValue==0 && v.maxValue==1),"HP and EXP sliders are read-only normalized values");
+            Check(sliders.All(v=>v.fillRect.sizeDelta==Vector2.zero),"Slider fill geometry has no fixed-width overflow");
+            var animator=s.player.GetComponentInChildren<Animator>();
+            var controller=(UnityEditor.Animations.AnimatorController)animator.runtimeAnimatorController;
+            Check(controller.parameters.Length==0&&controller.layers[0].stateMachine.states.All(v=>v.state.transitions.Length==0),"Animator uses only C# state switching without parameters or transitions");
+            Check(!Camera.main.orthographic,"Perspective view retained");
+            Check(animator.HasState(0,Animator.StringToHash("Base Layer.Idle")) && animator.HasState(0,Animator.StringToHash("Base Layer.Run")),"Player Animator contains Idle and Run");
+            yield return new WaitForSecondsRealtime(.15f);
+            var skin=s.player.GetComponentInChildren<SkinnedMeshRenderer>();
+            Check(skin.bounds.size.y>.8f && skin.bounds.size.y<2.6f && skin.bounds.size.x<2.6f,"Animated character retains human scale");
+            s.StartRun();yield return null;
+            Check(s.State==LessonSession.Phase.Playing && Time.timeScale==1,"Start enters playable state");
+            s.spawner.enabled=false;
+            foreach(var w in s.weapons)w.enabled=false;
+            Vector3 initial=s.player.transform.position;
+            Keyboard kb=Keyboard.current;
+            if(kb==null)kb=InputSystem.AddDevice<Keyboard>();
+            float movementStart=Time.time;
+            InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D));
+            var leg=s.player.GetComponentsInChildren<Transform>().First(t=>t.name=="mixamorig:LeftLeg");Quaternion legBefore=leg.localRotation;
+            yield return new WaitForSeconds(.55f);
+            Check(animator.GetCurrentAnimatorStateInfo(0).IsName("Run"),"Actual player velocity activates Run state");
+            Check(Quaternion.Angle(legBefore,leg.localRotation)>.5f,"Generic animation moves actual player leg bone");
+            InputSystem.QueueStateEvent(kb,new KeyboardState());
+            Vector3 delta=s.player.transform.position-initial;
+            Check(delta.x>1 && delta.z>1,"W+D input moves player on XZ plane");
+            Check(new Vector2(delta.x,delta.z).magnitude<=s.MoveSpeed*(Time.time-movementStart+.025f),"Diagonal movement stays normalized at current configured speed");
+            yield return new WaitForSeconds(.2f);
+            Check(Mathf.Abs(s.player.transform.position.y)<.15f,"CharacterController stays grounded");
+            Check(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"),"Stopping input returns to Idle animation");
+            float elapsed=s.Elapsed;s.Pause();Vector3 paused=s.player.transform.position;
+            InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W));
+            yield return new WaitForSecondsRealtime(.35f);
+            InputSystem.QueueStateEvent(kb,new KeyboardState());
+            Check(s.Elapsed==elapsed && Vector3.Distance(s.player.transform.position,paused)<.01f,"Pause freezes timer and movement");
+            s.Resume();yield return null;
+            Check(s.State==LessonSession.Phase.Playing && Time.timeScale==1,"Resume restores gameplay");
+            var controllerBody=s.player.GetComponent<CharacterController>();
+            var obstacle=activeObstacles.OrderBy(v=>v.position.sqrMagnitude).First().GetComponent<Collider>();
+            Vector3 beforeObstacle=s.player.transform.position;Bounds obstacleBounds=obstacle.bounds;
+            controllerBody.enabled=false;s.player.transform.position=new Vector3(obstacleBounds.min.x-1,.05f,obstacleBounds.center.z);controllerBody.enabled=true;
+            Physics.SyncTransforms();var collisionFlags=controllerBody.Move(Vector3.right*(obstacleBounds.size.x+3));
+            Check((collisionFlags&CollisionFlags.Sides)!=0&&s.player.transform.position.x<obstacleBounds.max.x,"CharacterController is physically blocked by solid obstacle");
+            controllerBody.enabled=false;s.player.transform.position=beforeObstacle;controllerBody.enabled=true;Physics.SyncTransforms();
+            var pool=gm.GetEnemyPool();
+            var enemy=pool.Spawn(s.player.transform.position+new Vector3(4,0,0));
+            var unit=enemy.GetComponent<EnemyUnit>();
+            Check(!enemy.IsAvailable && unit.CurrentHealth==30,"Enemy spawn restores full health");
+            Check(gm.EnemyCount==1,"Active enemy registers with GameManager");
+            Vector3 ep=enemy.transform.position;float dist=Vector3.Distance(ep,s.player.transform.position);
+            yield return new WaitForSeconds(.35f);
+            Check(Vector3.Distance(enemy.transform.position,s.player.transform.position)<dist-.3f,"Rigidbody enemy pursues player");
+            Check(enemy.GetComponentInChildren<Animator>().GetCurrentAnimatorStateInfo(0).IsName("Run"),"Moving enemy plays Run animation");
+            var enemySkin=enemy.GetComponentInChildren<SkinnedMeshRenderer>();
+            Check(enemySkin.bounds.size.y>.8f && enemySkin.bounds.size.y<2.6f,"Animated enemy retains human scale");
+            var movementSpeed=typeof(EnemyMovement).GetField("moveSpeed",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            movementSpeed.SetValue(enemy.GetComponent<EnemyMovement>(),0f);enemy.GetComponent<Rigidbody>().linearVelocity=Vector3.zero;
+            yield return new WaitForSeconds(.2f);
+            Check(enemy.GetComponentInChildren<Animator>().GetCurrentAnimatorStateInfo(0).IsName("Idle"),"Enemy stopped velocity switches to Idle");
+            foreach(var w in s.weapons)w.enabled=true;
+            int shots=s.Shots;
+            yield return new WaitForSeconds(1.8f);
+            Check(s.Shots>shots,"WeaponSlot autonomously acquires target and fires");
+            Check(enemy.IsAvailable && s.Kills==1,"Actual projectile collision kills and recycles enemy");
+            movementSpeed.SetValue(enemy.GetComponent<EnemyMovement>(),2.55f);
+            Check(gm.EnemyCount==0,"Enemy death unregisters from manager");
+            Check(s.player.CurrentExperience==1 && s.player.Level==1,$"Actual projectile kill grants exactly one EXP (actual {s.player.CurrentExperience}/{s.player.RequiredExperience}, level {s.Level})");
+            foreach(var w in s.weapons)w.enabled=false;
+            var contact=pool.Spawn(s.player.transform.position+new Vector3(.35f,0,0));
+            float hp=s.player.CurrentHealth;
+            yield return new WaitForSeconds(.3f);
+            Check(s.player.CurrentHealth<hp,"Enemy collider contact damages CharacterController player");
+            float afterHit=s.player.CurrentHealth;
+            yield return new WaitForSeconds(.3f);
+            Check(s.player.CurrentHealth==afterHit,"Contact attack observes cooldown");
+            var hpSlider=sliders.First(v=>v.name=="PlayerHP_Slider");
+            Check(Mathf.Abs(hpSlider.value-s.player.HealthNormalized)<.001f,"Player HP slider reflects contact damage");
+            contact.ReturnToPool();yield return null;
+            Check(contact.IsAvailable && !contact.gameObject.activeSelf,"Manual recycle disables enemy");
+            Check(s.player.CurrentExperience==1,"Non-death recycle grants no EXP");
+            for(int i=0;i<4;i++) {var member=pool.Spawn(s.player.transform.position+new Vector3(6,0,0));gm.RegisterEnemy(member.GetComponent<EnemyUnit>());member.GetComponent<EnemyUnit>().TakeDamage(999);}
+            yield return null;
+            Check(s.Level==2 && s.player.CurrentExperience==0 && s.player.RequiredExperience==6,"Five kills give level 2 and 0/6 EXP without duplicate subscriptions");
+            Check(s.State==LessonSession.Phase.Upgrade,"Level gain opens three-choice upgrade" ); s.Choices[0]=1;s.Choose(0);
+            Check(s.weapons[0].AttackInterval<.46f,"EXP level-up upgrades weapon fire rate");
+
+            for(int i=0;i<6;i++) {var member=pool.Spawn(s.player.transform.position+new Vector3(6,0,0));member.GetComponent<EnemyUnit>().TakeDamage(999);}
+            yield return null;
+            Check(s.Level==3 && s.player.CurrentExperience==0 && s.player.RequiredExperience==7,"Eleven kills give level 3 and 0/7 EXP");
+            s.Choices[0]=6;s.Choose(0);Check(s.player.CurrentHealth>afterHit,"Restoration upgrade heals player" );
+            var expSlider=sliders.First(v=>v.name=="EXP_Slider");
+            Check(expSlider.value==0,"EXP slider resets to zero at exact level boundary");
+            var healthEnemy=pool.Spawn(s.player.transform.position+new Vector3(6,0,0));
+            movementSpeed.SetValue(healthEnemy.GetComponent<EnemyMovement>(),0f);yield return null;
+            Check(healthEnemy.GetComponentInChildren<Slider>().value==1,"Pooled enemy spawns with a full health bar");
+            healthEnemy.GetComponent<EnemyUnit>().TakeDamage(10);yield return null;
+            var enemyBar=healthEnemy.GetComponentInChildren<Slider>();
+            Check(enemyBar && Mathf.Abs(enemyBar.value-2f/3f)<.01f,"Enemy world-space health bar tracks nonlethal damage");
+            Check(Quaternion.Angle(enemyBar.GetComponentInParent<Canvas>().transform.rotation,Camera.main.transform.rotation)<.1f,"Enemy health bar faces camera");
+            healthEnemy.ReturnToPool();movementSpeed.SetValue(healthEnemy.GetComponent<EnemyMovement>(),2.55f);yield return null;
+            Check(pool.CreatedCount==30 && pool.AvailableCount==30,"Repeated spawn/death reuses prewarmed enemies");
+            var borrowed=new System.Collections.Generic.List<EnemyPoolMember>();
+            for(int i=0;i<30;i++)borrowed.Add(pool.Spawn(s.player.transform.position+Vector3.right*8));
+            Check(borrowed.Contains(healthEnemy)&&healthEnemy.GetComponent<EnemyUnit>().CurrentHealth==30,"Same damaged enemy instance returns from pool at full health");
+            Check(healthEnemy.GetComponent<Rigidbody>().linearVelocity.sqrMagnitude==0,"Same recycled enemy resets Rigidbody velocity");
+            var cooldown=typeof(EnemyAttackModule).GetField("nextAttackTime",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            Check((float)cooldown.GetValue(healthEnemy.GetComponent<EnemyAttackModule>())==0,"Same recycled enemy resets attack cooldown");
+            foreach(var member in borrowed)member.ReturnToPool();
+            var bulletPool=gm.GetProjectilePool();var template=s.weapons[0].GetComponentInChildren<Projectile>(true);
+            int before=bulletPool.ActiveCount;
+            var bullet=bulletPool.Spawn(template,new Vector3(0,10,0),Quaternion.identity);
+            Check(bullet && bulletPool.ActiveCount==before+1,"Projectile pool lends template instance");
+            yield return new WaitForSeconds(1.8f);
+            Check(!bullet.gameObject.activeSelf && bulletPool.ActiveCount==0,"Projectile lifetime returns instance to pool");
+            var bulletAgain=bulletPool.Spawn(template,new Vector3(0,10,0),Quaternion.identity);
+            Check(bulletAgain && bulletAgain.gameObject.activeSelf && bulletPool.CreatedCount==48,"Reused projectile resets lifetime and active state");
+            bulletPool.Recycle(bulletAgain);
+            var obstacleCollider=activeObstacles[0].GetComponent<Collider>();
+            var blockedBullet=bulletPool.Spawn(template,obstacleCollider.bounds.center,Quaternion.identity);
+            yield return new WaitForSeconds(.15f);
+            Check(!blockedBullet.gameObject.activeSelf,"Projectile impact on solid obstacle returns it to pool");
+            var stableTile=ground.transform.Cast<Transform>().First(t=>t.position.x==0 && t.position.z==0);
+            var stableObstacle=stableTile.GetComponentInChildren<GroundObstacleNode>().transform.Cast<Transform>().First(t=>t.gameObject.activeSelf);
+            string stableName=stableObstacle.name;Vector3 stablePosition=stableObstacle.position;
+            var cc=s.player.GetComponent<CharacterController>();cc.enabled=false;s.player.transform.position=new Vector3(16,.05f,0);cc.enabled=true;
+            yield return new WaitForSeconds(.1f);
+            Check(ground.transform.Cast<Transform>().First(t=>t.position==Vector3.zero)==stableTile && stableObstacle.position==stablePosition,"Overlapping cells keep their tile and obstacle position when crossing boundary");
+            cc.enabled=false;s.player.transform.position=new Vector3(132,.05f,0);cc.enabled=true;yield return new WaitForSeconds(.1f);
+            cc.enabled=false;s.player.transform.position=new Vector3(0,.05f,0);cc.enabled=true;yield return new WaitForSeconds(.1f);
+            var returnedTile=ground.transform.Cast<Transform>().First(t=>t.position.x==0 && t.position.z==0);
+            var returnedObstacle=returnedTile.GetComponentInChildren<GroundObstacleNode>().transform.Cast<Transform>().First(t=>t.gameObject.activeSelf);
+            Check(returnedObstacle.name==stableName && Vector3.Distance(returnedObstacle.position,stablePosition)<.001f,"Returning to released world cell restores deterministic obstacle type and position");
+            Check(ground.TotalTileCount==49 && ground.GetComponentsInChildren<GroundObstacleNode>(true).All(n=>n.transform.childCount<=3),"Repeated travel keeps tile and per-prefab obstacle caches bounded");
+            cc.enabled=false;s.player.transform.position=new Vector3(48,.05f,48);cc.enabled=true;
+            yield return new WaitForSeconds(.2f);
+            ground.TryGetActiveGroundBounds(out Bounds bounds);
+            Check(Vector3.Distance(bounds.center,new Vector3(48,0,48))<.01f,"Crossing tiles updates ground center");
+            Check(ground.TotalTileCount==49,"Crossing tiles reuses preloaded ground pool");
+            Check(Physics.Raycast(s.player.transform.position+Vector3.up,Vector3.down,3f),"Recentered ground retains collider support");
+            var camera=Camera.main;Vector3 cameraBefore=camera.transform.position;
+            yield return new WaitForSeconds(.4f);
+            Check(Vector3.Distance(camera.transform.position,new Vector3(48,11,34))<1,"Camera follows player after tile crossing");
+            Quaternion fixedRotation=camera.transform.rotation;
+            for(int id=0;id<7;id++) {
+                if(id==1||id==6)continue;
+                s.player.AddExperience(s.player.RequiredExperience-s.player.CurrentExperience);s.ApplyLevelRewards();
+                float damage=s.DamageMultiplier,speed=s.MoveSpeed,magnet=s.MagnetRadius;int bolts=s.ProjectileCount,ward=s.WardLevel;
+                Check(s.State==LessonSession.Phase.Upgrade&&s.Choices.Distinct().Count()==3,"Level reward offers three distinct choices "+id);
+                s.Choices[0]=id;s.Choose(0);
+                bool changed=id==0?s.DamageMultiplier>damage:id==2?s.ProjectileCount>bolts:id==3?s.MoveSpeed>speed:id==4?s.MagnetRadius>magnet:s.WardLevel>ward;
+                Check(changed&&s.State==LessonSession.Phase.Playing,"Retained NIGHTFALL upgrade "+id);
+            }
+            var wardEnemy=pool.Spawn(s.player.transform.position+Vector3.right*2.6f);
+            float wardHealth=wardEnemy.GetComponent<EnemyUnit>().CurrentHealth;
+            yield return new WaitForSeconds(.6f);
+            Check(wardEnemy.GetComponent<EnemyUnit>().CurrentHealth<wardHealth,"Blood ward damages through EnemyUnit");
+            if(!wardEnemy.IsAvailable)wardEnemy.ReturnToPool();
+            s.player.TakeDamage(20);float pickupHealth=s.player.CurrentHealth;int pickupXP=s.player.CurrentExperience;
+            var relic=s.DropPickup(s.player.transform.position,true);yield return new WaitForSeconds(.12f);
+            Check(!relic&&s.player.CurrentHealth>pickupHealth&&s.player.CurrentExperience==pickupXP,"Chest heals without granting duplicate kill EXP");
+            Check(Quaternion.Angle(fixedRotation,camera.transform.rotation)<.001f,"CameraFollow preserves configured angle");
+            s.spawner.enabled=true;
+            yield return new WaitForSeconds(1.4f);
+            Check(s.spawner.TotalSpawned>=2,"EnemySpawner produces recurring batches around player");
+            Check(pool.ActiveCount<=30 && pool.CreatedCount<=40,"Enemy generation respects pool capacity");
+            foreach(var member in pool.GetComponentsInChildren<EnemyPoolMember>().Where(m=>!m.IsAvailable).ToArray())member.ReturnToPool();
+            s.spawner.enabled=false;
+            s.duration=s.Elapsed+.1f;yield return new WaitForSecondsRealtime(.3f);
+            Check(s.Boss && s.Boss.MaxHealth==1000,"Five-minute trigger creates Night Lord (shortened timer)");
+            if(s.Boss)s.Boss.TakeDamage(10000);
+            Check(s.State==LessonSession.Phase.Victory&&Time.timeScale==0,"Defeating boss enters victory");
+            Check(errors==0,"No runtime errors during curriculum verification");
+            s.Restart();
+            SessionState.SetBool(RestartKey,true);
+        }
+    }
+}
+#endif

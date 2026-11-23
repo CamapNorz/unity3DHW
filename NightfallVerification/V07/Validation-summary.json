@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-09",
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v07.unity",
+  "enemyPrefab": "Assets/Nightfall/Lessons/Generated/Enemy_v07.prefab",
+  "sourceInventory": "../../../tools/CourseAudit1109/source_inventory.json",
+  "teachingDecks": 2,
+  "teachingSlides": 46,
+  "checks": {
+    "course1109": {
+      "report": "Course1109-20261109-102506.txt",
+      "pass": 34,
+      "fail": 0,
+      "complete": true
+    },
+    "curriculumRegression": {
+      "report": "PlayMode-20261109-102751.txt",
+      "pass": 87,
+      "fail": 0,
+      "complete": true
+    },
+    "arsenalRegression": {
+      "report": "Arsenal-20261109-102853.txt",
+      "pass": 48,
+      "fail": 0,
+      "complete": true
+    }
+  },
+  "projectReadme": "README_NIGHTFALL.md",
+  "visualReview": "v07 Unity Game view inspected; top-center timer and native upgrade/skill UI visible",
+  "limitations": [
+    "90-second boundary uses an injected starting time followed by normal frame accumulation.",
+    "Boss flow uses a shortened timer, not a full five-minute endurance run.",
+    "No physical gamepad or standalone build verification."
+  ]
+}

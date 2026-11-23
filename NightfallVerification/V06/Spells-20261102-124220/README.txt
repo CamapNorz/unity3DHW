@@ -1,0 +1,1 @@
+Actual Unity spell screenshots with staged stationary high-health enemies and selected demo ranks. These are effect previews, not a normal progression run.

@@ -1,0 +1,2 @@
+v07: November 9 enemy growth and independent survival timer. Original scenes and enemy prefab preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v07.unity

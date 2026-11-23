@@ -1,0 +1,15 @@
+Nightfall v02 validation
+Unity 6000.6.2f1 / URP, open hw1005 editor
+34 of 34 automated Play Mode checks passed.
+Runtime error capture for this test run is empty.
+Verified: character mesh references, player movement/bounds, enemy chase,
+auto-fire/projectile collision, enemy drops, experience, distinct choices,
+all 7 upgrades, orbit damage, chest healing, final boss trigger/win,
+player death, pause/resume, and restart to a clean welcome screen.
+Five-minute boss trigger was tested by advancing the run timer;
+this is not a full five-minute balance playtest.
+Native Unity Game view inspected: welcome, active combat, souls,
+animated character meshes, and level-up interface.
+The Start button was clicked successfully in the actual Unity Game view.
+Existing source assets and original scene files were retained.
+No sound assets or sound design are included in this simple prototype.

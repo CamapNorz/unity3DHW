@@ -1,0 +1,2 @@
+v08: November 23 event-driven upgrade rewards, three basic stats and precise pause restoration. Earlier scenes preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v08.unity

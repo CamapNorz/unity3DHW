@@ -1,0 +1,24 @@
+{
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v05.unity",
+  "navigationAndUI": {
+    "report": "Checks-20261102-115908.txt",
+    "pass": 29,
+    "fail": 0,
+    "complete": true
+  },
+  "curriculumRegression": {
+    "report": "PlayMode-20261102-120058.txt",
+    "pass": 87,
+    "fail": 0,
+    "complete": true
+  },
+  "visualGallery": "UI-20261102-115958",
+  "visualReview": "Six actual Unity screenshots reviewed; authored icons, text, controls and layouts confirmed",
+  "mouseSmokeTest": "Start, upgrade selection, pause and restart exercised in the Unity Game view",
+  "limitations": [
+    "Boss trigger uses shortened timer in regression, not a complete five-minute survival run.",
+    "Navigation isolation uses zero contact damage on test-only enemy instances; normal contact damage is checked in fresh-scene regression.",
+    "Visual review at 1555x930; gamepad hardware not tested."
+  ],
+  "originalsPreserved": true
+}

@@ -1,0 +1,25 @@
+November 23 level-up reward checks
+PASS Reward controller stays active outside the hidden modal
+PASS All three Inspector deltas match the lesson
+PASS A real multi-level EXP gain emits one event and reward per level
+PASS Level-up opens a battle overlay without entering Game Over
+PASS Legacy polling cannot duplicate event-driven rewards
+PASS Switching categories neither rerolls spells nor consumes a reward
+PASS Three basic-stat controls and comparisons are readable
+PASS Health button increases max and current HP by 20 only
+PASS First of three selections keeps combat frozen
+PASS Damage button applies only its delta and consumes one choice
+PASS Move button changes the actual movement module and HUD value
+PASS Last choice restores the exact pre-upgrade time scale
+PASS Selecting the same basic reward repeatedly accumulates correctly
+PASS Weapon firing applies template damage plus bonus without mutating the template
+PASS New upgrades do not retroactively change an airborne projectile
+PASS The same pooled projectile receives fresh damage without stacking
+PASS A killing blow that levels up still counts the kill exactly once
+PASS The original spell reward consumes the same shared reward budget
+PASS Battle HUD remains readable after both reward categories
+PASS Death during a reward clears choices and keeps result pause
+PASS Stale clicks and duplicate Game Over cannot grant rewards or resume battle
+PASS Destroying the controller after Game Over does not unpause the result
+PASS No runtime errors during November 23 checks
+COMPLETE

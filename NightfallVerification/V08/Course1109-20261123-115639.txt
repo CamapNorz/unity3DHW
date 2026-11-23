@@ -1,0 +1,36 @@
+November 9 curriculum runtime checks
+PASS Single independent timer with native Text presenter
+PASS Welcome begins at 00:00 without counting menu time
+PASS Playing accumulates deltaTime and session reads the same source
+PASS Pause freezes timer and avoids redundant UI text writes
+PASS Actual pooled prefab contains initialized growth module
+PASS Level 2 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 2
+PASS Level 3 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 3
+PASS Level 4 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 4
+PASS Level 5 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 5
+PASS Level 6 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 6
+PASS Level 7 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 7
+PASS Level 8 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 8
+PASS Level 9 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 9
+PASS Level 10 follows health then damage then speed cycle
+PASS Live growth does not refill wounded enemy at level 10
+PASS All 65 pool reuse cycles remain level-derived and start full
+PASS Repeated growth verification reuses the prewarmed pool
+PASS Public speed and damage setters clamp negative inputs
+PASS Enemy death and recycling leave survival timer running
+PASS All supplied MM:SS examples format correctly
+PASS Actual timer accumulation crosses the 90-second UI boundary (injected starting time)
+PASS Timer stays anchored top-center during player movement
+PASS Player Died event stops clock and preserves final time
+PASS TimerStopped emits the final result exactly once
+PASS HUD retains the final survival time after death
+PASS No runtime errors during November 9 checks
+COMPLETE

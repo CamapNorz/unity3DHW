@@ -1,0 +1,35 @@
+# Unity-generated local data and editor state
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/MemoryCaptures/
+/Recordings/
+/.vs/
+/.idea/
+/.vscode/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+*.unitypackage
+
+# Local editor command files can trigger actions on a new checkout.
+/Nightfall-*.txt
+/Nightfall-command.txt
+
+# Local crash dumps and temporary files
+sysinfo.txt
+*.dmp
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

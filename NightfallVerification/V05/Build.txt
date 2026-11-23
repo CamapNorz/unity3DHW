@@ -1,0 +1,2 @@
+v05: pooled infinite-world obstacle navigation and native survivor UI. v04 scene preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v05.unity

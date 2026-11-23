@@ -1,0 +1,45 @@
+PASS Scene references and three enemy archetypes
+PASS Player has renderable character mesh
+PASS Enemy mesh Warrok W Kurniawan_Zombie Walk_v03
+PASS Enemy mesh Vampire A Lusth_Zombie Run_v03
+PASS Enemy mesh Mutant_Zombie Running_v03
+PASS Welcome state
+PASS Ground generated under player
+PASS Fixed 49 chunk pool
+PASS Perspective 3D camera
+PASS Start run
+PASS Player movement
+PASS Movement animation state plays after prefab load
+PASS Running changes actual leg bone pose
+PASS Stopping blends to idle
+PASS Player moves beyond old arena bounds
+PASS Long travel and teleport recycle chunks with no growth
+PASS Enemy spawn follows player far from origin
+PASS Distant enemy recycled near player
+PASS Animated mesh stays attached to player
+PASS Returning to origin regenerates ground
+PASS Pause freezes timer
+PASS Resume
+PASS Damage and invulnerability
+PASS Heal cap
+PASS Enemy pursues player
+PASS Automatic weapon creates projectile
+PASS Projectile collision kills enemy
+PASS Enemy drops soul pickup
+PASS Pickup collects experience
+PASS Level up pauses and offers choice
+PASS Three distinct upgrades
+PASS Upgrade CRIMSON BOLT
+PASS Upgrade RAPID CAST
+PASS Upgrade FORKED SPELL
+PASS Upgrade SWIFT STEP
+PASS Upgrade SOUL MAGNET
+PASS Upgrade BLOOD WARD
+PASS Upgrade RESTORATION
+PASS Blood ward damages nearby enemy
+PASS Relic chest heals and collects
+PASS Final boss spawns at five minutes
+PASS Boss defeat wins run
+PASS Player death ends run
+PASS No runtime errors during verification
+PASS Restart reloads clean welcome state

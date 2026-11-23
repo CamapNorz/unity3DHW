@@ -1,0 +1,31 @@
+{
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v06.unity",
+  "upgrades": 14,
+  "newAutomaticAttacks": 4,
+  "innateSkills": 3,
+  "combatKeys": [
+    "1",
+    "2",
+    "3"
+  ],
+  "arsenal": {
+    "report": "Arsenal-20261102-124058.txt",
+    "pass": 48,
+    "fail": 0,
+    "complete": true
+  },
+  "curriculumRegression": {
+    "report": "PlayMode-20261102-124151.txt",
+    "pass": 87,
+    "fail": 0,
+    "complete": true
+  },
+  "visualGallery": "Spells-20261102-124220",
+  "visualReview": "Actual Unity spell previews and new skill/upgrade UI inspected at 1555x930",
+  "limitations": [
+    "Spell previews use staged stationary high-health enemies and selected ranks.",
+    "Boss trigger is tested with shortened timer; not a complete five-minute playthrough.",
+    "No physical gamepad test."
+  ],
+  "earlierScenesPreserved": true
+}
