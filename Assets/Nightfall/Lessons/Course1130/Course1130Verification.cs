@@ -11,6 +11,7 @@ namespace Nightfall.Lessons
 {
     public sealed class Course1130Verification:MonoBehaviour
     {
+        public string OutputFolder="NightfallVerification/V09";
         string report;int errors;LessonSession s;LevelUpRewardController r;PlayerUpgradeStats stats;
         readonly List<UnityEngine.Object> temporary=new List<UnityEngine.Object>();
         const BindingFlags Fields=BindingFlags.Instance|BindingFlags.NonPublic;
@@ -23,7 +24,7 @@ namespace Nightfall.Lessons
         void Spell(){s.SelectRewardCategory(false);s.Choices[0]=0;s.Choose(0);}
         IEnumerator Start()
         {
-            report="NightfallVerification/V09/Course1130-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt";File.WriteAllText(report,"Expandable rewards and weapon slots runtime checks\n");Application.logMessageReceived+=Log;
+            report=OutputFolder+"/Course1130-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt";File.WriteAllText(report,"Expandable rewards and weapon slots runtime checks\n");Application.logMessageReceived+=Log;
             s=LessonSession.Instance;r=s.Rewards;s.VerificationRun=true;yield return null;yield return null;stats=r.Stats;
             var original=((List<UpgradeReward>)typeof(LevelUpRewardController).GetField("rewards",Fields).GetValue(r)).ToArray();
             Check(r.UsesRewardAssets&&original.Length==9&&original.Distinct().Count()==9,"Nine distinct persistent reward assets are configured");

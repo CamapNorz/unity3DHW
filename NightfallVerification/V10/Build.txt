@@ -1,0 +1,2 @@
+v10: selectable Leisure / Hunt / Blood Moon; telegraphed tactical enemies and anti-camping marks. Base stats preserved. Earlier scenes preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v10.unity

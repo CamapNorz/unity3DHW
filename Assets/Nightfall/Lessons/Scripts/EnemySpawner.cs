@@ -162,6 +162,7 @@ public sealed class EnemySpawner : MonoBehaviour
 
             capacityWarningLogged = false;
             activeEnemies.Add(enemy);
+            if(LessonSession.Instance&&LessonSession.Instance.Director)LessonSession.Instance.Director.ConfigureSpawn(enemy,totalSpawned);
             totalSpawned++;
         }
     }

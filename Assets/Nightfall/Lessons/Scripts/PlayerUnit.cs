@@ -53,6 +53,8 @@ public sealed class PlayerUnit : MonoBehaviour
 
     public float Heal(float amount)
     {
+        var session=LessonSession.Instance;
+        if(session&&session.player==this&&session.Director&&session.Director.HealingSuppressed)return 0;
         if (status == null)
         {
             return 0f;

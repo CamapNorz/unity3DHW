@@ -1,0 +1,32 @@
+Difficulty runtime checks. Controlled attacks and shortened windows; not full-duration endurance.
+PASS Default mode is the original easiest rules
+PASS Welcome has three native selectable difficulty buttons
+PASS Hunt button selects the tactical rules
+PASS Blood Moon button selects crossfire rules
+PASS Difficulty cannot change during a run
+PASS Welcome buttons are locked during play
+PASS Easy pool spawn has no special enemy behavior
+PASS Easy generates no added marks or bolts, even when idle
+PASS Hunt composition includes a charger
+PASS Higher tier preserves base enemy HP and movement stats
+PASS Hunt composition includes a ranged caster
+PASS Pooling clears special role and pending attack
+PASS Ground mark has a safe warning window
+PASS Pause freezes threat lifetime and damage
+PASS Remaining inside the armed mark deals real damage
+PASS Leaving the mark stops damage
+PASS Moving during the warning completely avoids the mark
+PASS Enemy bolt uses swept player collision for actual damage
+PASS Obstacles block enemy bolts before they hit the player
+PASS Hunt director punishes standing still with a telegraphed mark
+PASS Continuous movement avoids Hunt anti-camping marks
+PASS Blood Moon adds a three-mark pattern even while moving
+PASS Threat population is bounded under a stress burst
+PASS Charger warns before moving
+PASS Charge windup holds its ground
+PASS Charge direction stays locked after the player sidesteps
+PASS Blood Moon caster fires a three-bolt fan
+PASS Upgrade overlay also freezes enemy threats
+PASS Defeat clears all extra threats and preserves result pause
+PASS No runtime errors or exceptions during difficulty checks
+COMPLETE

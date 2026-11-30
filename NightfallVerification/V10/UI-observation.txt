@@ -1,0 +1,6 @@
+Native Unity mouse / visual checks, 2026-11-30 Asia/Taipei.
+PASS Mouse selection changes Hunt highlight and description
+PASS Mouse Start begins play with Hunt shown in the HUD
+PASS Scene restart retains Hunt selection
+PASS Mouse can return to Leisure on the welcome screen
+COMPLETE

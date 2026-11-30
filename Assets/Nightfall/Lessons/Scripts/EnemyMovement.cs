@@ -23,6 +23,7 @@ public sealed class EnemyMovement : MonoBehaviour
     [SerializeField, Min(0f)]
     private float rotationSpeed = 10f;
 
+    private TacticalEnemy tactic;
     private Rigidbody enemyRigidbody;
     private EnemyUnit enemyUnit;
     private PlayerUnit playerUnit;
@@ -41,6 +42,7 @@ public sealed class EnemyMovement : MonoBehaviour
     private void Awake()
     {
         enemyRigidbody = GetComponent<Rigidbody>();
+        tactic=GetComponent<TacticalEnemy>();
         enemyUnit = GetComponent<EnemyUnit>();
 
         if (enemyRigidbody == null)
@@ -105,6 +107,11 @@ public sealed class EnemyMovement : MonoBehaviour
             return;
         }
 
+        if(tactic&&tactic.TryDrive(out var tacticalVelocity)){
+            enemyRigidbody.linearVelocity=new Vector3(tacticalVelocity.x,enemyRigidbody.linearVelocity.y,tacticalVelocity.z);
+            if(tacticalVelocity.sqrMagnitude>.01f)RotateTowardDirection(tacticalVelocity);
+            return;
+        }
         MoveTowardPlayer();
     }
 

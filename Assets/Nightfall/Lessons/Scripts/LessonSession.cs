@@ -44,7 +44,8 @@ namespace Nightfall.Lessons
         bool bossSpawned;
         float wardTimer,chestTimer=30;
         Transform ward;
-        void Awake(){Instance=this;Arsenal=GetComponent<NightfallArsenal>();Rewards=GetComponent<LevelUpRewardController>();SurvivalClock=FindAnyObjectByType<SurvivalTimer>();Time.timeScale=1;Application.targetFrameRate=60;}
+        public DifficultyDirector Director { get; private set; }
+        void Awake(){Instance=this;Director=GetComponent<DifficultyDirector>();Arsenal=GetComponent<NightfallArsenal>();Rewards=GetComponent<LevelUpRewardController>();SurvivalClock=FindAnyObjectByType<SurvivalTimer>();Time.timeScale=1;Application.targetFrameRate=60;}
         void Start(){player.Died+=OnPlayerDied;Time.timeScale=0;}
         void OnDestroy(){if(player)player.Died-=OnPlayerDied;if(Instance==this){Instance=null;Time.timeScale=1;}}
         void Update()
@@ -66,7 +67,7 @@ namespace Nightfall.Lessons
             if(WardLevel>0)TickWard();
             if(Elapsed>=duration&&!bossSpawned)SpawnBoss();
         }
-        public void StartRun(){if(State!=Phase.Welcome)return;State=Phase.Playing;if(SurvivalClock)SurvivalClock.BeginRun();Time.timeScale=1;}
+        public void StartRun(){if(State!=Phase.Welcome)return;State=Phase.Playing;if(Director)Director.Begin();if(SurvivalClock)SurvivalClock.BeginRun();Time.timeScale=1;}
         public void Pause(){if(State!=Phase.Playing)return;State=Phase.Paused;Time.timeScale=0;}
         public void Resume(){if(State!=Phase.Paused)return;State=Phase.Playing;Time.timeScale=1;}
         public void Restart(){Time.timeScale=1;SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);}
@@ -136,6 +137,7 @@ namespace Nightfall.Lessons
             if(member.TryGetComponent<EnemyGrowthModule>(out var growth))growth.PromoteBoss(1000);
             Boss.SetMaxHealth(1000,true);
             member.transform.Find("VisualRoot").localScale=Vector3.one*1.65f;
+            if(Director)Director.ConfigureSpawn(member,0,true);
             Notice="THE NIGHT LORD HAS ARRIVED";
             return Boss;
         }

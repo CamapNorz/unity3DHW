@@ -1,14 +1,14 @@
 # NIGHTFALL 暗夜生還者
 
-更新日期：2026-11-30。主專案：`hw1005`。目前遊玩版本：**v09**。
+更新日期：2026-11-30。主專案：`hw1005`。目前遊玩版本：**v10**。
 
 這是一個 Unity 6 的 3D 生存遊戲。玩家在持續生成的墓園地圖移動，自動攻擊敵人，擊殺後獲得經驗，從三個選項選擇升級，並用數字鍵施放固有技能。生存五分鐘後出現夜之領主，擊敗頭目獲勝，玩家死亡則結算。
 
 ## 開啟與執行
 
 1. 在 Unity Hub 開啟本資料夾 `hw1005`，使用 **Unity 6000.6.2f1**。
-2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v09.unity`，或選 Unity 選單 **Nightfall v09 → Open updated scene**。
-3. 按 Play，點「開始狩獵」或按 Enter。
+2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v10.unity`，或選 Unity 選單 **Nightfall v10 → Open updated scene**。
+3. 按 Play，在開始畫面選難度，再點「開始狩獵」或按 Enter。
 4. 若鍵盤沒有反應，先點 Game 視窗取得焦點。
 
 主要套件：URP `17.6.0`、Input System `1.20.0`、UGUI `2.6.0`。實際依賴以 `Packages/manifest.json` 為準。既有 AI Navigation 套件保留，現行怪物繞路使用自訂 XZ 網格 A*。
@@ -30,6 +30,7 @@
 
 ## 遊戲規則
 
+- **悠閒 · 最簡單**保留原本 v09 的玩法與數值。**狩獵**加入衝鋒、遠程咒彈與站樁咒印；**血月**加入預判、扇形交火與三連封路。開局鎖定難度，重新開始保留選擇；詳見 [難度設計](Documentation/Difficulty_v10.md)。
 - 玩家從 Lv.1、0／5 EXP 開始。每次真正擊殺固定獲得 1 EXP，之後每級需求為上一級的 `ceil(需求 × 1.1)`。
 - 每次升級提供三個不同選項。有多次待選獎勵時會依序選完。
 - 魂珠回復 1 HP，寶箱回復 35 HP，不重複給擊殺經驗。
@@ -68,6 +69,14 @@
 | 永夜銘文 | 每級日蝕領域與冰霜減速持續時間 +20% |
 
 新增七種升級最高 Lv.5，滿級後移出候選池。四種新自動攻擊的進階數值見 [v06 法術說明](Documentation/README_Nightfall_v06.md)。血色護陣仍依既有教材規則計算。
+
+## v10 難度與走位
+
+開始畫面提供悠閒、狩獵、血月三個選項，戰鬥中鎖定。悠閒保留 v09 原本的生成、數值、回血、升級與技能。
+
+狩獵加入有預告的衝鋒者、保持距離的咒術師，以及針對停留玩家的地面咒印。血月加入預判、扇形咒彈與前後封路；頭目也有額外出招。敵人基礎 HP、接觸傷害與普通移速不因難度套用倍率。
+
+咒印有 1.4 秒預告，生效後圈內暫時不能回血，魂珠和寶箱保留到離開後吸收。HUD 顯示封鎖狀態；側移、利用障礙物擋彈、離開地圈都是有效解法。規則、時間與架構詳見 [難度設計](Documentation/Difficulty_v10.md)。
 
 ## 20261130 新增教材整合
 
@@ -170,7 +179,8 @@ hw1005/
 │   ├── Course1123/    事件式升級佇列與本局數值
 │   ├── Course1130/    ScriptableObject 獎勵、卡片與擴充驗證
 │   ├── Editor/        場景建立、開啟及驗證命令橋接
-│   └── Generated/     v04～v09 場景、Prefab、材質與控制器
+│   ├── Difficulty/    難度規則、戰術敵人、預告威脅與驗證
+│   └── Generated/     v04～v10 場景、Prefab、材質與控制器
 ├── Documentation/     歷版說明、教材對照與修改前備份
 ├── NightfallVerification/  各版本 Play Mode 紀錄與截圖
 ├── Packages/           Unity 套件依賴
@@ -215,7 +225,7 @@ hw1005/
 
 ## 驗證、版本與限制
 
-當前證據資料夾為 `NightfallVerification/V09/`，最終報告入口為 `Validation-summary.json`。歷版紀錄保留在 V05、V06 及 CourseAudit_v04 等資料夾，不以舊版結果冒充新版驗證。
+當前證據資料夾為 `NightfallVerification/V10/`，最終報告入口為 `Validation-summary.json`。本輪重新執行原戰鬥、技能、成長與 11/30 獎勵測試，另有難度機制測試及正常生成的短時間站樁實測。站樁實測自動選第一個法術獎勵，不移動、不使用固有技能；不是整場五分鐘或所有成形組合的平衡保證。歷版紀錄保留。
 
 2026-11-09 v07 Play Mode 結果：新增教材 **34 PASS**、原有戰鬥／教材 **87 PASS**、技能／升級 **48 PASS**，共 **169 PASS、0 FAIL**，三份報告均為 COMPLETE，沒有執行錯誤。遊戲視窗已檢查上方計時、升級與技能 UI；文件內部連結已檢查。
 
@@ -226,7 +236,7 @@ hw1005/
 - 頭目觸發採縮短時間測試，不代表完整五分鐘平衡實玩。實體手把、打包執行檔及長時間效能未作本輪驗收。
 - 目前沒有存檔、排行榜或商店。教材本次也未要求新增這些功能。
 
-v09 使用獨立場景、`Enemy_v09.prefab`、`WeaponSlot_v09.prefab` 與 Rewards_v09 資產；舊場景、原敵人 Prefab、素材及歷史文件保留。11/30 修改前備份在 `Documentation/Backup_v08_20261130/`，11/23 修改前來源備份在 `Documentation/Backup_v07_20261123/`，11/09 的備份保留在 `Documentation/Backup_v06_20261109/`。外觀沿用既有素材，介面與技能配色避開綠色。
+v10 使用獨立場景與 `Enemy_v10.prefab`，沿用 `WeaponSlot_v09.prefab` 與 Rewards_v09 資產。難度修改前的程式與文件備份在 `Documentation/Backup_v09_Difficulty/`。舊場景、原敵人 Prefab、素材及歷史文件保留；既有 11/30、11/23、11/09 備份仍在各版 Documentation 子資料夾。外觀沿用既有素材，介面與技能配色避開綠色。
 
 ## GitHub
 

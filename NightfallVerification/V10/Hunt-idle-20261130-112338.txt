@@ -1,0 +1,13 @@
+Actual idle run with ordinary spawning, auto-attacks and drops; first spell reward chosen automatically; no movement or active skill input.
+Tier=Hunt
+BattleSeconds=12.36878
+Kills=13
+MinimumHP=3
+ObservedHealthLoss=98
+Marks=1
+Bolts=6
+FinalState=Defeat
+PASS Idle play takes actual damage
+PASS Director creates actual threats during ordinary play
+PASS No runtime errors
+COMPLETE

@@ -37,6 +37,8 @@ namespace Nightfall.Lessons
         UpgradeRewardCard[] rewardCards;
         Button basicTab,spellTab;
         public Button[] SkillButtons { get; private set; }
+        public Button[] DifficultyButtons { get; private set; }
+        Text difficultyDescription,difficultyHud;
         Text[] skillStatus;
         RectTransform[] skillProgress;
         void Awake()
@@ -50,6 +52,12 @@ namespace Nightfall.Lessons
         void Update()
         {
             if(!session)return;
+            if(session.Director&&DifficultyButtons!=null){
+                for(int i=0;i<3;i++){DifficultyButtons[i].interactable=session.State==LessonSession.Phase.Welcome;var label=DifficultyButtons[i].GetComponentInChildren<Text>();label.text=(i==(int)session.Director.Selected?"[ ":"")+DifficultyDirector.Names[i]+(i==(int)session.Director.Selected?" ]":"");label.color=i==(int)session.Director.Selected?gold:muted;}
+                difficultyDescription.text=DifficultyDirector.Descriptions[(int)session.Director.Selected];
+                difficultyHud.text=DifficultyDirector.Names[(int)session.Director.Selected]+(session.Director.HealingSuppressed?" · 咒印中無法回血":"");
+                difficultyHud.color=session.Director.HealingSuppressed?blood:gold;
+            }
             if(!session.SurvivalClock)timer.text=$"{(int)session.Elapsed/60:00}:{(int)session.Elapsed%60:00}";
             kills.text=session.Kills.ToString("N0");
             goal.text=session.Boss&&!session.Boss.IsDead?"最終狩獵 · 擊敗夜之領主":"存活至 05:00 · 迎接黎明";
@@ -104,6 +112,14 @@ namespace Nightfall.Lessons
             Label("Name",panel,52,149,450,38,"暗夜生還者",26,gold,true);
             Label("Invitation",panel,52,225,490,35,"移動、成長，活到黎明。",23,paper);
             Label("How to play",panel,52,279,500,104,"自動施法，閃避不斷湧來的敵潮。\n擊殺獲得經驗，選擇你的強化。\n最後，挑戰夜之領主。",17,muted);
+            if(session.Director){
+                panel.Find("Invitation").gameObject.SetActive(false);panel.Find("How to play").gameObject.SetActive(false);
+                Label("Difficulty heading",panel,52,216,500,26,"選擇難度",16,gold);
+                DifficultyButtons=new Button[3];
+                for(int i=0;i<3;i++){int index=i;DifficultyButtons[i]=Button("Difficulty "+i,panel,52+i*174,258,166,46,DifficultyDirector.Names[i],()=>session.Director.Select((HuntDifficulty)index));DifficultyButtons[i].GetComponentInChildren<Text>().fontSize=17;}
+                difficultyDescription=Label("Difficulty description",panel,52,325,510,70,"",16,muted);
+                difficultyHud=Label("Difficulty HUD",hud.transform,20,185,230,24,"",14,gold);
+            }
             StartButton=Button("Start hunt",panel,52,415,330,58,"開始狩獵    Enter",()=>session.StartRun(),true);
             var rule=R("Divider",panel,626,52,1,416);rule.gameObject.AddComponent<Image>().color=new Color(gold.r,gold.g,gold.b,.35f);
             Label("Goal",panel,674,72,300,42,"最後五分鐘",28,paper,true);

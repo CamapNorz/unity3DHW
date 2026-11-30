@@ -1,0 +1,64 @@
+{
+  "version": "v10",
+  "date": "2026-11-30",
+  "unity": "6000.6.2f1",
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v10.unity",
+  "passed": 260,
+  "failed": 0,
+  "reports": [
+    {
+      "file": "Course1130-20261130-112727.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Arsenal-20261130-112729.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1109-20261130-112744.txt",
+      "passed": 34,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "PlayMode-20261130-112748.txt",
+      "passed": 87,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Difficulty-20261130-112600.txt",
+      "passed": 33,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Hunt-idle-20261130-112800.txt",
+      "passed": 3,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "BloodMoon-idle-20261130-112816.txt",
+      "passed": 3,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "UI-observation.txt",
+      "passed": 4,
+      "failed": 0,
+      "complete": true
+    }
+  ],
+  "limits": [
+    "Controlled difficulty tests disable normal spawning and auto attacks to isolate behavior.",
+    "Idle smoke runs use normal spawning, attacks and drops with automated first spell reward, no movement or active skills; they ended on defeat before 35 seconds.",
+    "No full five-minute balance, standalone build, or physical gamepad acceptance."
+  ],
+  "preserved": "v09 scene, enemy prefab, reward assets, weapon prefab and baseline easiest combat parameters"
+}

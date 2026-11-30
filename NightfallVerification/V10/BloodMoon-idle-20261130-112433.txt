@@ -1,0 +1,13 @@
+Actual idle run with ordinary spawning, auto-attacks and drops; first spell reward chosen automatically; no movement or active skill input.
+Tier=BloodMoon
+BattleSeconds=14.67988
+Kills=18
+MinimumHP=2
+ObservedHealthLoss=98
+Marks=6
+Bolts=15
+FinalState=Defeat
+PASS Idle play takes actual damage
+PASS Director creates actual threats during ordinary play
+PASS No runtime errors
+COMPLETE
