@@ -24,6 +24,18 @@ public sealed class WeaponSlotController : MonoBehaviour
     private bool rotateSlotsOutward = true;
 
     private readonly List<WeaponSlot> weaponSlots = new();
+    [SerializeField] private WeaponSlot slotPrefab;
+    [SerializeField,Min(1)] private int maxSlots=8;
+    public int SlotCount=>weaponSlots.Count;
+    public int MaxSlots=>maxSlots;
+    public bool CanAddSlot=>Application.isPlaying&&isActiveAndEnabled&&slotPrefab&&slotPrefab.gameObject.activeSelf&&slotPrefab.enabled&&slotPrefab.HasValidTemplate&&SlotCount<maxSlots;
+    public bool TryAddSlot()
+    {
+        RefreshSlots();if(!CanAddSlot)return false;
+        Instantiate(slotPrefab,transform,false);RefreshSlots();ApplyLayout();
+        if(LessonSession.Instance&&transform.IsChildOf(LessonSession.Instance.player.transform))LessonSession.Instance.weapons=weaponSlots.ToArray();
+        return true;
+    }
 
     private void Awake()
     {

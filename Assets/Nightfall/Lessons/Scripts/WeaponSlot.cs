@@ -30,7 +30,11 @@ public sealed class WeaponSlot : MonoBehaviour
     private PlayerUpgradeStats playerUpgradeStats;
     private readonly Collider[] targetBuffer = new Collider[128];
     public int ShotsFired { get; private set; }
-    public float AttackInterval => attackInterval;
+    public float BaseAttackInterval=>attackInterval;
+    public float AttackInterval => Mathf.Max(.01f,attackInterval*(playerUpgradeStats?playerUpgradeStats.AttackIntervalMultiplier:1));
+    public float EffectiveAttackRange=>attackRange+(playerUpgradeStats?playerUpgradeStats.RangeBonus:0);
+    public float EffectiveProjectileSpeed=>projectileSpeed*(playerUpgradeStats?playerUpgradeStats.ProjectileSpeedMultiplier:1);
+    public bool HasValidTemplate=>projectileTemplate&&projectileTemplate.GetComponent<Rigidbody>()&&projectileTemplate.GetComponent<Collider>();
     public void SetAttackInterval(float value) => attackInterval = Mathf.Max(0.08f, value);
 
     private void Awake()
@@ -91,12 +95,12 @@ public sealed class WeaponSlot : MonoBehaviour
         }
 
         Fire(target);
-        nextAttackTime = Time.time + attackInterval;
+        nextAttackTime = Time.time + AttackInterval;
     }
 
     private Transform FindNearestTarget()
     {
-        int count = Physics.OverlapSphereNonAlloc(transform.position, attackRange, targetBuffer);
+        int count = Physics.OverlapSphereNonAlloc(transform.position, EffectiveAttackRange, targetBuffer);
         Transform nearestTarget = null;
         float nearestDistanceSqr = float.MaxValue;
 
@@ -149,8 +153,9 @@ public sealed class WeaponSlot : MonoBehaviour
             var projectile=projectilePool.Spawn(projectileTemplate,spawnPosition,Quaternion.LookRotation(shotDirection,Vector3.up));
             if(!projectile)break;
             projectile.SetDamage(projectileTemplate.Damage+(playerUpgradeStats?playerUpgradeStats.DamageBonus:0));
+            projectile.SetLifetime(projectileTemplate.Lifetime*(playerUpgradeStats?playerUpgradeStats.ProjectileLifetimeMultiplier:1));
             projectile.DamageMultiplier=LessonSession.Instance ? LessonSession.Instance.DamageMultiplier : 1;
-            projectile.GetComponent<Rigidbody>().linearVelocity=shotDirection*projectileSpeed;
+            projectile.GetComponent<Rigidbody>().linearVelocity=shotDirection*EffectiveProjectileSpeed;
             ShotsFired++;
         }
     }

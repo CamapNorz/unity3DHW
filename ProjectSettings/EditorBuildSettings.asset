@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Nightfall/Lessons/Generated/Nightfall_v09.unity
+    guid: ebec242935410514a927a18e035d5efb
+  - enabled: 1
     path: Assets/Nightfall/Lessons/Generated/Nightfall_v08.unity
     guid: 10ad89a8dfd8e4a4e964b8a4bcb51b6a
   - enabled: 1

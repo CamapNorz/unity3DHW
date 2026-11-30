@@ -1,0 +1,1 @@
+Actual Unity UI captures with controlled EXP, temporary reward pools and death for visual verification. Not a natural progression or full survival run.

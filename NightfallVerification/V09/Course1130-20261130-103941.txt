@@ -1,0 +1,49 @@
+Expandable rewards and weapon slots runtime checks
+PASS Nine distinct persistent reward assets are configured
+PASS Default pool contains eight stat rewards and one slot reward
+PASS Full health excludes immediate healing
+PASS Wounded player becomes eligible for healing
+PASS A singleton pool shows exactly one real card
+PASS Card contains Button, Img_Icon and Text_Effort references
+PASS Health asset applies its delta and restores the captured time scale
+PASS Duplicates and nulls are removed while distinct same-stat assets remain eligible
+PASS Category switching preserves the drawn asset identities
+PASS Default pool draws three assets without replacement
+PASS Stat asset applies through the generic choice path: MaxHealth
+PASS Stat asset applies through the generic choice path: Heal
+PASS Stat asset applies through the generic choice path: Damage
+PASS Damage assets add a fixed bonus
+PASS Stat asset applies through the generic choice path: MoveSpeed
+PASS Move-speed assets update the actual movement module
+PASS Stat asset applies through the generic choice path: AttackSpeed
+PASS Stat asset applies through the generic choice path: AttackRange
+PASS Stat asset applies through the generic choice path: ProjectileSpeed
+PASS Stat asset applies through the generic choice path: ProjectileLifetime
+PASS Repeated percentages compound independently and correctly
+PASS Target outside the effective search range is ignored
+PASS Range bonus changes actual target acquisition
+PASS The real automatic firing scheduler uses the upgraded interval
+PASS Actual pooled shots receive template-derived damage and lifetime
+PASS Actual Rigidbody projectile speed includes the multiplier
+PASS Upgrades leave airborne shots and source templates untouched
+PASS SetLifetime resets the countdown and returns expired shots to the pool
+PASS The same recycled shot is recalculated from its template without lifetime stacking
+PASS Missing weapon prefab excludes slot rewards
+PASS A slot reward creates one direct child and counts the initial slots
+PASS New weapons inherit current attack-speed and range bonuses
+PASS New weapons inherit damage, projectile-speed and lifetime bonuses
+PASS Eight-slot cap rejects further additions and filters its reward
+FAIL Expanded weapons retain a circular, non-overlapping layout
+PASS An additional same-stat asset works without editing the controller
+PASS A polymorphic combined reward applies both effects through the same queue
+PASS Failed application re-filters the now-empty pool without trapping pause
+PASS An empty reward pool skips safely and restores time
+PASS Reentrant reward callbacks cannot consume a second reward
+PASS Part 2 card binds the asset sprite and effect text
+PASS Binding an empty card clears sprite, text and interaction
+PASS Attack speed is clamped and capped speed rewards are excluded
+PASS Multiple level events remain queued with data-driven rewards
+PASS Choosing one asset leaves the remaining upgrade paused
+PASS Game Over clears asset choices and rejects stale reward callbacks
+PASS No runtime errors during November 30 checks
+COMPLETE

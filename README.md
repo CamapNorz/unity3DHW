@@ -1,6 +1,6 @@
 # NIGHTFALL 暗夜生還者
 
-Unity 6 的 3D 生存遊戲課程專案，目前版本 **v08（2026-11-23）**。
+Unity 6 的 3D 生存遊戲課程專案，目前版本 **v09（2026-11-30）**。
 
 在無限墓園中移動、自動施法、擊殺升級，並用數字鍵施放固有技能。生存五分鐘後挑戰夜之領主。
 
@@ -8,7 +8,7 @@ Unity 6 的 3D 生存遊戲課程專案，目前版本 **v08（2026-11-23）**�
 
 1. Clone 本儲存庫後，將根目錄加入 Unity Hub。
 2. 使用 **Unity 6000.6.2f1** 開啟，等待套件與素材匯入。
-3. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v08.unity`，或選單 **Nightfall v08 → Open updated scene**。
+3. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v09.unity`，或選單 **Nightfall v09 → Open updated scene**。
 4. 按 Play，再點「開始狩獵」。
 
 WASD／方向鍵移動，戰鬥中 **1／2／3** 施放固有技能；升級時 **1／2／3** 選擇強化，Esc 暫停。
@@ -17,20 +17,21 @@ WASD／方向鍵移動，戰鬥中 **1／2／3** 施放固有技能；升級時 
 
 - 49 個池化地面區塊、穩定障礙生成、怪物 A* 繞路。
 - 自動魔彈、14 種法術／被動升級、血月震爆／雷獄貫槍／日蝕領域三個固有技能。
-- 升級時切換法術或基礎屬性三選一，兩類共用同一份升級獎勵。
+- 九個 ScriptableObject 成長獎勵隨機三選一，與原法術分類共用每級一份獎勵；支援圖示卡片與自訂資產。
+- 武器最多擴充至八個槽位，新槽繼承本局傷害、攻速、射程、彈速與壽命加成。
 - 事件式升級佇列；連升多級逐次選完，恢復選擇前的時間速度。Game Over 優先清除升級浮層。
 - 敵人依等級輪流增加生命、接觸傷害、移速；獨立生存計時器與原生生命／經驗 UI。
 
-![基礎屬性升級](NightfallVerification/V08/UI-20261123-115706/02-Basic-rewards.png)
+![成長獎勵卡片](NightfallVerification/V09/UI-20261130-104559/01-Asset-rewards.png)
 
 圖片是受控 EXP 觸發的實際 Unity UI 驗證。
 
 ## 文件與驗證
 
 - [完整專案說明、操作與架構](README_NIGHTFALL.md)
-- [11/23 教材逐項對照](Documentation/CourseCoverage_v08.md)
-- [本版驗證索引](NightfallVerification/V08/Validation-summary.json)
+- [11/30 教材逐項對照](Documentation/CourseCoverage_v09.md)
+- [本版驗證索引](NightfallVerification/V09/Validation-summary.json)
 
-本版 **192 PASS、0 FAIL**。90 秒時間邊界使用注入起始時間測試，頭目流程採縮短計時；未宣稱完成整場五分鐘生存、實體手把或獨立打包驗收。
+本版 **217 PASS、0 FAIL**。90 秒時間邊界使用注入起始時間測試，頭目流程採縮短計時；未宣稱完成整場五分鐘生存、實體手把或獨立打包驗收。
 
 儲存庫保留舊場景、來源備份及驗證紀錄。Unity 的 Library、Temp、Logs、UserSettings、編輯器命令檔與外部課程 PPTX／ZIP 不納入版本控制。

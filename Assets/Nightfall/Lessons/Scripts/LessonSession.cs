@@ -93,17 +93,21 @@ namespace Nightfall.Lessons
         public void OpenRewardOverlay(){BasicRewardsSelected=false;Offer();}
         public void CloseRewardOverlay(float scale){if(State!=Phase.Upgrade)return;State=Phase.Playing;Time.timeScale=scale;}
         public void SelectRewardCategory(bool basic){if(!Rewards||State!=Phase.Upgrade)return;BasicRewardsSelected=basic;ChoiceRevision++;}
+        public void NotifyRewardChoicesChanged()=>ChoiceRevision++;
+        public void RecordAssetReward(){MoveSpeed=player.GetComponent<PlayerMovement>().MoveSpeed;Upgrades++;LastChoiceFrame=Time.frameCount;}
         public void RefreshRewardOffer()
         {
             ChoiceRevision++;
             var candidates=Enumerable.Range(0,Arsenal?14:7).Where(i=>(i!=2||ProjectileCount<5)&&(i<7||UpgradeRanks[i]<5)).ToList();
             for(int i=0;i<3;i++){int n=Random.Range(0,candidates.Count);Choices[i]=candidates[n];candidates.RemoveAt(n);}
+            if(Rewards&&Rewards.UsesRewardAssets)Rewards.DrawChoices();
         }
         public void Choose(int index)
         {
             if(State!=Phase.Upgrade||index<0||index>2)return;
             if(Rewards&&!Rewards.CanChoose)return;
             if(Rewards&&BasicRewardsSelected){
+                if(Rewards.UsesRewardAssets){Rewards.ChooseAsset(index);return;}
                 if(!Rewards.Stats.Apply((PlayerUpgradeType)index))return;
                 MoveSpeed=player.GetComponent<PlayerMovement>().MoveSpeed;Upgrades++;LastChoiceFrame=Time.frameCount;Rewards.Consume();return;
             }
@@ -112,7 +116,7 @@ namespace Nightfall.Lessons
             LastChoiceFrame=Time.frameCount;
             switch(Choices[index]){
                 case 0:DamageMultiplier*=1.3f;break;
-                case 1:foreach(var w in weapons)w.SetAttackInterval(w.AttackInterval*.85f);break;
+                case 1:foreach(var w in weapons)w.SetAttackInterval(w.BaseAttackInterval*.85f);break;
                 case 2:ProjectileCount=Mathf.Min(5,ProjectileCount+1);break;
                 case 3:MoveSpeed=player.GetComponent<PlayerMovement>().MoveSpeed*1.12f;player.GetComponent<PlayerMovement>().SetMoveSpeed(MoveSpeed);break;
                 case 4:MagnetRadius+=1.5f;break;

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v09.unity",
+  "lessonSlides": 43,
+  "sourceArchives": 2,
+  "defaultRewardAssets": 9,
+  "maxWeaponSlots": 8,
+  "checks": {
+    "course1130": {
+      "report": "Course1130-20261130-104129.txt",
+      "pass": 48,
+      "fail": 0,
+      "complete": true
+    },
+    "battle": {
+      "report": "PlayMode-20261130-104329.txt",
+      "pass": 87,
+      "fail": 0,
+      "complete": true
+    },
+    "arsenal": {
+      "report": "Arsenal-20261130-104427.txt",
+      "pass": 48,
+      "fail": 0,
+      "complete": true
+    },
+    "course1109": {
+      "report": "Course1109-20261130-104530.txt",
+      "pass": 34,
+      "fail": 0,
+      "complete": true
+    }
+  },
+  "totalPass": 217,
+  "totalFail": 0,
+  "visualGallery": "UI-20261130-104559",
+  "visualReview": "Inspected asset cards, one-choice/two-choice states, eight weapons and result-priority screens in actual Unity captures.",
+  "limits": [
+    "UI gallery uses controlled EXP, temporary reward pools and death.",
+    "Time-boundary verification injects starting time; boss timing is shortened.",
+    "No full five-minute endurance run, physical gamepad or standalone build acceptance."
+  ]
+}

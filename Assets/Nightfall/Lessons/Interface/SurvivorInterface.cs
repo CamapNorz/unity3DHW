@@ -33,6 +33,8 @@ namespace Nightfall.Lessons
         string lastNotice;
         int shownLevel=-1;
         int shownRevision=-1;
+        Text weaponSlotCount;
+        UpgradeRewardCard[] rewardCards;
         Button basicTab,spellTab;
         public Button[] SkillButtons { get; private set; }
         Text[] skillStatus;
@@ -60,6 +62,7 @@ namespace Nightfall.Lessons
                 skillStatus[i].text=ready?$"就緒 · 冷卻 {session.Arsenal.Cooldown(i):0.#} 秒":$"冷卻 {remaining:0.0} 秒";
                 skillProgress[i].anchorMax=new Vector2(1-remaining/session.Arsenal.Cooldown(i),1);
             }
+            if(weaponSlotCount){var slots=session.Rewards.Stats.WeaponSlots;weaponSlotCount.text=$"武器 {slots.SlotCount} / {slots.MaxSlots}";}
             if(previous!=session.State){previous=session.State;ShowState();transitionTime=0;}
             if(session.State==LessonSession.Phase.Upgrade&&(shownLevel!=session.Level||shownRevision!=session.ChoiceRevision))RefreshChoices();
             if(overlayGroup.gameObject.activeSelf){transitionTime+=Time.unscaledDeltaTime;overlayGroup.alpha=1-Mathf.Exp(-24*transitionTime);}
@@ -82,6 +85,7 @@ namespace Nightfall.Lessons
             var killRoot=Frame("Kills",hud.transform,0,0,122,40,surface);Anchor(killRoot,new Vector2(1,1),new Vector2(-72,-60),new Vector2(1,1));Icon(killRoot,9,10,9,22,muted);kills=Label("Kills value",killRoot,42,5,68,30,"0",20,paper,true);kills.alignment=TextAnchor.MiddleRight;
             var pauseButton=Button("Pause",hud.transform,0,0,38,40,"",()=>session.Pause());Anchor((RectTransform)pauseButton.transform,new Vector2(1,1),new Vector2(-20,-60),new Vector2(1,1));Icon(pauseButton.transform,7,8,8,24,paper);
             for(int i=0;i<2;i++){var slot=Frame("Spell "+i,hud.transform,20+i*48,59,40,40,surface);Icon(slot,i==0?0:2,7,7,26,i==0?blood:gold);}
+            if(session.Rewards&&session.Rewards.UsesRewardAssets)weaponSlotCount=Label("Weapon slot count",hud.transform,120,67,136,26,"",14,muted);
             ownedIcons=new SurvivorIcon[session.Arsenal?14:7];
             for(int i=0;i<ownedIcons.Length;i++){var slot=Frame("Owned upgrade "+i,hud.transform,20+(i%7)*32,110+(i/7)*32,28,28,surface);ownedIcons[i]=Icon(slot,UpgradeSymbol(i),5,5,18,gold);}
             var hp=Frame("Health",hud.transform,0,0,280,82,surface);Anchor(hp,new Vector2(0,0),new Vector2(20,20),Vector2.zero);Icon(hp,6,14,21,28,blood);
@@ -91,7 +95,7 @@ namespace Nightfall.Lessons
             notice=Label("Notification",hud.transform,0,0,540,34,"",18,gold,true);Anchor(notice.rectTransform,new Vector2(.5f,0),new Vector2(0,32),new Vector2(.5f,0));notice.alignment=TextAnchor.MiddleCenter;
             if(session.Arsenal){BuildSkillBar();notice.rectTransform.anchoredPosition=new Vector2(0,120);}
             Overlay=R("Modal layer",Canvas.transform,0,0,1280,720);Stretch(Overlay,Canvas.transform,0,0,0,0);var dim=Overlay.gameObject.AddComponent<Image>();dim.color=new Color(.015f,.012f,.025f,.77f);overlayGroup=Overlay.gameObject.AddComponent<CanvasGroup>();
-            BuildWelcome();BuildUpgrade();BuildPause();BuildResult();
+            BuildWelcome();BuildUpgrade();BuildRewardCards();BuildPause();BuildResult();
         }
         void BuildWelcome()
         {
@@ -126,7 +130,7 @@ namespace Nightfall.Lessons
         {
             var panel=Modal("Level up",1000,560);upgrade=panel.gameObject;
             Label("Title",panel,38,28,620,50,"力量覺醒",36,gold,true);
-            if(session.Rewards){basicTab=Button("Basic rewards",panel,666,35,142,38,"基礎屬性",()=>session.SelectRewardCategory(true));spellTab=Button("Spell rewards",panel,820,35,142,38,"法術強化",()=>session.SelectRewardCategory(false));}
+            if(session.Rewards){basicTab=Button("Basic rewards",panel,666,35,142,38,session.Rewards.UsesRewardAssets?"成長獎勵":"基礎屬性",()=>session.SelectRewardCategory(true));spellTab=Button("Spell rewards",panel,820,35,142,38,"法術強化",()=>session.SelectRewardCategory(false));}
             upgradeSubtitle=Label("Subtitle",panel,38,84,880,28,"",16,paper);
             var stats=Frame("Current build",panel,38,133,236,370,surface);Label("Build title",stats,20,16,198,30,"本次配置",20,paper,true);
             statsText=Label("Stats",stats,20,70,196,282,"",16,muted);statsText.lineSpacing=1.2f;
@@ -141,6 +145,15 @@ namespace Nightfall.Lessons
                 var key=Label("Key",button.transform,610,77,28,24,(i+1).ToString(),16,gold,true);key.alignment=TextAnchor.MiddleCenter;
             }
             Label("Hint",panel,305,521,660,22,"點選一項，或按 1 / 2 / 3",13,muted);
+        }
+        void BuildRewardCards()
+        {
+            if(!session.Rewards||!session.Rewards.UsesRewardAssets)return;
+            rewardCards=new UpgradeRewardCard[3];
+            for(int i=0;i<3;i++){
+                var image=R("Img_Icon",rowIcons[i].transform.parent,11,11,36,36).gameObject.AddComponent<Image>();image.raycastTarget=false;image.preserveAspect=true;image.enabled=false;
+                rowNames[i].name="Text_Effort";var card=UpgradeButtons[i].gameObject.AddComponent<UpgradeRewardCard>();card.Configure(image,rowNames[i],rowIcons[i]);rewardCards[i]=card;
+            }
         }
         void BuildPause()
         {
@@ -186,6 +199,15 @@ namespace Nightfall.Lessons
             if(basicTab){basicTab.interactable=!session.BasicRewardsSelected;spellTab.interactable=session.BasicRewardsSelected;}
             statsText.text=$"魔彈威力　{session.DamageMultiplier*100:0}%\n\n施法間隔　{session.weapons[0].AttackInterval:0.00} 秒\n\n移動速度　{session.MoveSpeed:0.0}\n\n最大生命　{session.player.MaxHealth:0}\n\n吸取範圍　{session.MagnetRadius:0.0} 公尺";
             for(int i=0;i<3;i++){
+                bool assets=session.Rewards&&session.Rewards.UsesRewardAssets&&session.BasicRewardsSelected;
+                UpgradeButtons[i].gameObject.SetActive(!assets||i<session.Rewards.AssetChoices.Count);
+                if(assets){
+                    if(i>=session.Rewards.AssetChoices.Count){rewardCards[i].Bind(null);continue;}
+                    var reward=session.Rewards.AssetChoices[i];rewardCards[i].Bind(reward);rowDescriptions[i].gameObject.SetActive(false);
+                    rowNames[i].rectTransform.sizeDelta=new Vector2(540,68);rowNames[i].fontSize=18;rowNames[i].fontStyle=FontStyle.Normal;
+                    rowRanks[i].text="";rowNumbers[i].text="";continue;
+                }
+                if(rewardCards!=null){rewardCards[i].IconImage.enabled=false;rowIcons[i].enabled=true;rowDescriptions[i].gameObject.SetActive(true);rowNames[i].rectTransform.sizeDelta=new Vector2(390,32);rowNames[i].fontSize=23;rowNames[i].fontStyle=FontStyle.Bold;}
                 if(session.Rewards&&session.BasicRewardsSelected){
                     var stats=session.Rewards.Stats;var movement=session.player.GetComponent<PlayerMovement>();
                     rowNames[i].text=new[]{"生命強化","投射物強化","步伐強化"}[i];

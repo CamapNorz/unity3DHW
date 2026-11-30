@@ -1,0 +1,2 @@
+v09: November 30 expandable ScriptableObject rewards, icon cards and eight weapon slots. Earlier scenes preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v09.unity

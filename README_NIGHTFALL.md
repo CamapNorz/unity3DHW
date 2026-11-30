@@ -1,13 +1,13 @@
 # NIGHTFALL 暗夜生還者
 
-更新日期：2026-11-23。主專案：`hw1005`。目前遊玩版本：**v08**。
+更新日期：2026-11-30。主專案：`hw1005`。目前遊玩版本：**v09**。
 
 這是一個 Unity 6 的 3D 生存遊戲。玩家在持續生成的墓園地圖移動，自動攻擊敵人，擊殺後獲得經驗，從三個選項選擇升級，並用數字鍵施放固有技能。生存五分鐘後出現夜之領主，擊敗頭目獲勝，玩家死亡則結算。
 
 ## 開啟與執行
 
 1. 在 Unity Hub 開啟本資料夾 `hw1005`，使用 **Unity 6000.6.2f1**。
-2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v08.unity`，或選 Unity 選單 **Nightfall v08 → Open updated scene**。
+2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v09.unity`，或選 Unity 選單 **Nightfall v09 → Open updated scene**。
 3. 按 Play，點「開始狩獵」或按 Enter。
 4. 若鍵盤沒有反應，先點 Game 視窗取得焦點。
 
@@ -68,6 +68,26 @@
 | 永夜銘文 | 每級日蝕領域與冰霜減速持續時間 +20% |
 
 新增七種升級最高 Lv.5，滿級後移出候選池。四種新自動攻擊的進階數值見 [v06 法術說明](Documentation/README_Nightfall_v06.md)。血色護陣仍依既有教材規則計算。
+
+## 20261130 新增教材整合
+
+本次核對 43 頁可擴充獎勵簡報，以及程式碼與 Part2 兩份 ZIP；完整對照見 [v09 教材對照](Documentation/CourseCoverage_v09.md)。
+
+- 「成長獎勵」分類從九個 ScriptableObject 資產篩選有效項目，隨機不放回抽最多三項。原法術分類仍保留，兩類共用每級的一份獎勵。
+- 預設資產：最大與目前生命 +20、回血 30、投射物傷害 +2、移速 +0.5、攻擊間隔 -10%、射程 +1、彈速 +20%、壽命 +20%、武器槽位 +1。
+- 滿血不抽回血，攻速達倍率下限不再抽攻速，槽位達 8 或 Prefab 無效不抽槽位。空值及同資產重複引用會去除；不同資產仍可使用相同屬性。
+- 只有一／兩項就顯示實際卡片數；零項時略過剩餘獎勵並恢復原時間。選項失效會重抽，不會白扣一次選擇；回呼防重入與 Game Over 優先保留。
+- 卡片有 `Img_Icon`、`Text_Effort` 與 Button，支援資產 Sprite；未指定圖片時使用原生向量圖示。
+- 新武器槽會重新等角度排列，最多 8 個，並繼承目前傷害、攻速、射程、彈速與壽命加成。畫面會顯示目前武器槽數。
+- 新子彈的傷害與壽命每次由模板重算，速度用有效彈速；已在飛行的子彈與模板不追溯改寫。
+
+本版新增 48 項、戰鬥 87 項、技能 48 項、成長／計時 34 項，共 **217 PASS、0 FAIL**，均為 COMPLETE，沒有執行錯誤。已檢查三選一／單選／雙選卡片、八槽畫面與結算優先。
+
+![成長獎勵卡片](NightfallVerification/V09/UI-20261130-104559/01-Asset-rewards.png)
+
+截圖使用受控 EXP 與獎勵池，供實際介面驗證。
+
+資產位於 `Assets/Nightfall/Lessons/Generated/Rewards_v09`，在本局物件 `LevelUpRewardController.Rewards` 編輯候選清單。要加同屬性的不同強度獎勵，只需建立另一個 Stat Upgrade 資產；複合效果可繼承 `UpgradeReward`，不改抽選控制器。預設九種以外另附 `CombinedExample.asset` 作教學示範，未列入預設池。
 
 ## 20261123 新增教材整合
 
@@ -147,9 +167,10 @@ hw1005/
 │   ├── Interface/     原生 Canvas、升級／暫停／結算、向量圖示
 │   ├── Combat/        四種新自動攻擊、三個固有技能與特效
 │   ├── Course1109/    等級成長、獨立計時與新增教材驗證
-│   ├── Course1123/    事件式升級佇列、基礎屬性與新增教材驗證
+│   ├── Course1123/    事件式升級佇列與本局數值
+│   ├── Course1130/    ScriptableObject 獎勵、卡片與擴充驗證
 │   ├── Editor/        場景建立、開啟及驗證命令橋接
-│   └── Generated/     v04～v08 場景、Prefab、材質與控制器
+│   └── Generated/     v04～v09 場景、Prefab、材質與控制器
 ├── Documentation/     歷版說明、教材對照與修改前備份
 ├── NightfallVerification/  各版本 Play Mode 紀錄與截圖
 ├── Packages/           Unity 套件依賴
@@ -194,7 +215,7 @@ hw1005/
 
 ## 驗證、版本與限制
 
-當前證據資料夾為 `NightfallVerification/V08/`，最終報告入口為 `Validation-summary.json`。歷版紀錄保留在 V05、V06 及 CourseAudit_v04 等資料夾，不以舊版結果冒充新版驗證。
+當前證據資料夾為 `NightfallVerification/V09/`，最終報告入口為 `Validation-summary.json`。歷版紀錄保留在 V05、V06 及 CourseAudit_v04 等資料夾，不以舊版結果冒充新版驗證。
 
 2026-11-09 v07 Play Mode 結果：新增教材 **34 PASS**、原有戰鬥／教材 **87 PASS**、技能／升級 **48 PASS**，共 **169 PASS、0 FAIL**，三份報告均為 COMPLETE，沒有執行錯誤。遊戲視窗已檢查上方計時、升級與技能 UI；文件內部連結已檢查。
 
@@ -205,7 +226,7 @@ hw1005/
 - 頭目觸發採縮短時間測試，不代表完整五分鐘平衡實玩。實體手把、打包執行檔及長時間效能未作本輪驗收。
 - 目前沒有存檔、排行榜或商店。教材本次也未要求新增這些功能。
 
-v08 使用獨立場景及 `Enemy_v08.prefab`；舊場景、原敵人 Prefab、素材及歷史文件保留。11/23 修改前來源備份在 `Documentation/Backup_v07_20261123/`，11/09 的備份保留在 `Documentation/Backup_v06_20261109/`。外觀沿用既有素材，介面與技能配色避開綠色。
+v09 使用獨立場景、`Enemy_v09.prefab`、`WeaponSlot_v09.prefab` 與 Rewards_v09 資產；舊場景、原敵人 Prefab、素材及歷史文件保留。11/30 修改前備份在 `Documentation/Backup_v08_20261130/`，11/23 修改前來源備份在 `Documentation/Backup_v07_20261123/`，11/09 的備份保留在 `Documentation/Backup_v06_20261109/`。外觀沿用既有素材，介面與技能配色避開綠色。
 
 ## GitHub
 
