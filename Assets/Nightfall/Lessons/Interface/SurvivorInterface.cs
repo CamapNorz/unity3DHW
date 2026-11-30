@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Nightfall.Lessons
 {
     [DefaultExecutionOrder(60)]
-    public class SurvivorInterface:MonoBehaviour
+    public partial class SurvivorInterface:MonoBehaviour
     {
         public static SurvivorInterface Instance { get; private set; }
         public Canvas Canvas { get; private set; }
@@ -52,6 +52,7 @@ namespace Nightfall.Lessons
         void Update()
         {
             if(!session)return;
+            UpdateBloodMoonRewards();
             if(session.Director&&DifficultyButtons!=null){
                 for(int i=0;i<3;i++){DifficultyButtons[i].interactable=session.State==LessonSession.Phase.Welcome;var label=DifficultyButtons[i].GetComponentInChildren<Text>();label.text=(i==(int)session.Director.Selected?"[ ":"")+DifficultyDirector.Names[i]+(i==(int)session.Director.Selected?" ]":"");label.color=i==(int)session.Director.Selected?gold:muted;}
                 difficultyDescription.text=DifficultyDirector.Descriptions[(int)session.Director.Selected];
@@ -103,7 +104,7 @@ namespace Nightfall.Lessons
             notice=Label("Notification",hud.transform,0,0,540,34,"",18,gold,true);Anchor(notice.rectTransform,new Vector2(.5f,0),new Vector2(0,32),new Vector2(.5f,0));notice.alignment=TextAnchor.MiddleCenter;
             if(session.Arsenal){BuildSkillBar();notice.rectTransform.anchoredPosition=new Vector2(0,120);}
             Overlay=R("Modal layer",Canvas.transform,0,0,1280,720);Stretch(Overlay,Canvas.transform,0,0,0,0);var dim=Overlay.gameObject.AddComponent<Image>();dim.color=new Color(.015f,.012f,.025f,.77f);overlayGroup=Overlay.gameObject.AddComponent<CanvasGroup>();
-            BuildWelcome();BuildUpgrade();BuildRewardCards();BuildPause();BuildResult();
+            BuildWelcome();BuildUpgrade();BuildRewardCards();BuildPause();BuildResult();BuildBloodMoonRewards();
         }
         void BuildWelcome()
         {

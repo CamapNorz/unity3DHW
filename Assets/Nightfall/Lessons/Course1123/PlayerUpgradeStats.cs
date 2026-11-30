@@ -13,7 +13,7 @@ namespace Nightfall.Lessons
         public float ProjectileSpeedMultiplier { get; private set; }=1;
         public float ProjectileLifetimeMultiplier { get; private set; }=1;
         [SerializeField] WeaponSlotController weaponSlots;
-        public bool CanHeal=>player&&!player.IsDead&&player.CurrentHealth<player.MaxHealth;
+        public bool CanHeal=>player&&!player.IsDead&&player.CurrentHealth<player.MaxHealth&&!(LessonSession.Instance&&LessonSession.Instance.Director&&LessonSession.Instance.Director.HealingSuppressed);
         public bool CanIncreaseAttackSpeed=>AttackIntervalMultiplier>.01f;
         public bool CanAddWeaponSlot=>weaponSlots&&weaponSlots.CanAddSlot;
         public WeaponSlotController WeaponSlots=>weaponSlots;

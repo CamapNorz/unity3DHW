@@ -45,7 +45,10 @@ namespace Nightfall.Lessons
         float wardTimer,chestTimer=30;
         Transform ward;
         public DifficultyDirector Director { get; private set; }
-        void Awake(){Instance=this;Director=GetComponent<DifficultyDirector>();Arsenal=GetComponent<NightfallArsenal>();Rewards=GetComponent<LevelUpRewardController>();SurvivalClock=FindAnyObjectByType<SurvivalTimer>();Time.timeScale=1;Application.targetFrameRate=60;}
+        public BloodMoonUpgradeFlow UpgradeFlow { get; private set; }
+        public bool LiveUpgrades=>UpgradeFlow&&UpgradeFlow.Enabled;
+        public bool RewardSelectionOpen=>State==Phase.Upgrade||(LiveUpgrades&&UpgradeFlow.IsOpen&&State==Phase.Playing);
+        void Awake(){Instance=this;UpgradeFlow=GetComponent<BloodMoonUpgradeFlow>();Director=GetComponent<DifficultyDirector>();Arsenal=GetComponent<NightfallArsenal>();Rewards=GetComponent<LevelUpRewardController>();SurvivalClock=FindAnyObjectByType<SurvivalTimer>();Time.timeScale=1;Application.targetFrameRate=60;}
         void Start(){player.Died+=OnPlayerDied;Time.timeScale=0;}
         void OnDestroy(){if(player)player.Died-=OnPlayerDied;if(Instance==this){Instance=null;Time.timeScale=1;}}
         void Update()
@@ -53,7 +56,7 @@ namespace Nightfall.Lessons
             var k=Keyboard.current;
             if(k!=null){
                 if(k.enterKey.wasPressedThisFrame&&State==Phase.Welcome)StartRun();
-                if(k.escapeKey.wasPressedThisFrame){if(State==Phase.Playing)Pause();else if(State==Phase.Paused)Resume();}
+                if(k.escapeKey.wasPressedThisFrame){if(LiveUpgrades&&UpgradeFlow.IsOpen)Rewards.Defer();else if(State==Phase.Playing)Pause();else if(State==Phase.Paused)Resume();}
                 if(k.rKey.wasPressedThisFrame&&(State==Phase.Defeat||State==Phase.Victory))Restart();
                 if(State==Phase.Upgrade){if(k.digit1Key.wasPressedThisFrame)Choose(0);else if(k.digit2Key.wasPressedThisFrame)Choose(1);else if(k.digit3Key.wasPressedThisFrame)Choose(2);}
             }
@@ -68,11 +71,11 @@ namespace Nightfall.Lessons
             if(Elapsed>=duration&&!bossSpawned)SpawnBoss();
         }
         public void StartRun(){if(State!=Phase.Welcome)return;State=Phase.Playing;if(Director)Director.Begin();if(SurvivalClock)SurvivalClock.BeginRun();Time.timeScale=1;}
-        public void Pause(){if(State!=Phase.Playing)return;State=Phase.Paused;Time.timeScale=0;}
+        public void Pause(){if(State!=Phase.Playing)return;if(LiveUpgrades&&UpgradeFlow.IsOpen)Rewards.Defer();State=Phase.Paused;Time.timeScale=0;}
         public void Resume(){if(State!=Phase.Paused)return;State=Phase.Playing;Time.timeScale=1;}
         public void Restart(){Time.timeScale=1;SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);}
         void OnPlayerDied(PlayerUnit unit){Finish(false);}
-        public void Finish(bool won){State=won?Phase.Victory:Phase.Defeat;pending=0;if(GameManager.Instance)GameManager.Instance.BeginGameOver();if(Rewards)Rewards.Cancel();if(SurvivalClock)SurvivalClock.StopTimer();Time.timeScale=0;}
+        public void Finish(bool won){if(UpgradeFlow)UpgradeFlow.Cancel();State=won?Phase.Victory:Phase.Defeat;pending=0;if(GameManager.Instance)GameManager.Instance.BeginGameOver();if(Rewards)Rewards.Cancel();if(SurvivalClock)SurvivalClock.StopTimer();Time.timeScale=0;}
         public void RegisterKill(Vector3 position,bool boss)
         {
             if((State!=Phase.Playing&&State!=Phase.Upgrade)||player.IsDead)return;
@@ -91,9 +94,9 @@ namespace Nightfall.Lessons
             State=Phase.Upgrade;Time.timeScale=0;
             RefreshRewardOffer();
         }
-        public void OpenRewardOverlay(){BasicRewardsSelected=false;Offer();}
-        public void CloseRewardOverlay(float scale){if(State!=Phase.Upgrade)return;State=Phase.Playing;Time.timeScale=scale;}
-        public void SelectRewardCategory(bool basic){if(!Rewards||State!=Phase.Upgrade)return;BasicRewardsSelected=basic;ChoiceRevision++;}
+        public void OpenRewardOverlay(bool refresh=true){if(LiveUpgrades){UpgradeFlow.Open();if(refresh){BasicRewardsSelected=false;RefreshRewardOffer();}return;}BasicRewardsSelected=false;Offer();}
+        public void CloseRewardOverlay(float scale){if(UpgradeFlow&&UpgradeFlow.IsOpen){UpgradeFlow.Close(scale);return;}if(State!=Phase.Upgrade)return;State=Phase.Playing;Time.timeScale=scale;}
+        public void SelectRewardCategory(bool basic){if(!Rewards||!RewardSelectionOpen)return;BasicRewardsSelected=basic;ChoiceRevision++;}
         public void NotifyRewardChoicesChanged()=>ChoiceRevision++;
         public void RecordAssetReward(){MoveSpeed=player.GetComponent<PlayerMovement>().MoveSpeed;Upgrades++;LastChoiceFrame=Time.frameCount;}
         public void RefreshRewardOffer()
@@ -105,7 +108,7 @@ namespace Nightfall.Lessons
         }
         public void Choose(int index)
         {
-            if(State!=Phase.Upgrade||index<0||index>2)return;
+            if(!RewardSelectionOpen||index<0||index>2)return;
             if(Rewards&&!Rewards.CanChoose)return;
             if(Rewards&&BasicRewardsSelected){
                 if(Rewards.UsesRewardAssets){Rewards.ChooseAsset(index);return;}

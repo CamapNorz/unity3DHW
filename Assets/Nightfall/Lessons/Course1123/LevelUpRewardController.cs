@@ -13,7 +13,7 @@ namespace Nightfall.Lessons
         [SerializeField] bool expandableRewards;
         [SerializeField] List<UpgradeReward> rewards=new List<UpgradeReward>();
         readonly List<UpgradeReward> assetChoices=new List<UpgradeReward>(),candidates=new List<UpgradeReward>();
-        bool choosing;
+        bool choosing,offerPrepared;
         public bool UsesRewardAssets=>expandableRewards;
         public IReadOnlyList<UpgradeReward> AssetChoices=>assetChoices;
         public void DrawChoices()
@@ -39,23 +39,29 @@ namespace Nightfall.Lessons
         void OnLevelChanged(int level){if(manager.IsGameOver||player.IsDead)return;PendingRewards++;TryShow();}
         public void TryShow()
         {
+            if(session.LiveUpgrades)return;
             if(PausedForReward||PendingRewards<=0||session.State!=LessonSession.Phase.Playing||manager.IsGameOver)return;
             PreviousTimeScale=Time.timeScale;PausedForReward=true;session.OpenRewardOverlay();
         }
-        public bool CanChoose=>PausedForReward&&PendingRewards>0&&!manager.IsGameOver&&!player.IsDead&&session.State==LessonSession.Phase.Upgrade;
+        public void OpenBanked(){
+            if(!session.LiveUpgrades||PausedForReward||PendingRewards<=0||session.State!=LessonSession.Phase.Playing||manager.IsGameOver)return;
+            PreviousTimeScale=Time.timeScale;PausedForReward=true;bool refresh=!offerPrepared;offerPrepared=true;session.OpenRewardOverlay(refresh);
+        }
+        public void Defer(){if(!session.UpgradeFlow||!session.UpgradeFlow.IsOpen||!PausedForReward)return;PausedForReward=false;session.CloseRewardOverlay(PreviousTimeScale);}
+        public bool CanChoose=>PausedForReward&&PendingRewards>0&&!manager.IsGameOver&&!player.IsDead&&session.RewardSelectionOpen;
         public void Consume()
         {
             if(!CanChoose)return;
             PendingRewards--;
             if(PendingRewards>0){session.RefreshRewardOffer();return;}
-            PausedForReward=false;session.CloseRewardOverlay(PreviousTimeScale);
+            PausedForReward=false;offerPrepared=false;session.CloseRewardOverlay(PreviousTimeScale);
         }
-        public void Cancel(){PendingRewards=0;PausedForReward=false;assetChoices.Clear();}
+        public void Cancel(){PendingRewards=0;PausedForReward=false;offerPrepared=false;assetChoices.Clear();}
         void OnDestroy()
         {
             if(player)player.LevelChanged-=OnLevelChanged;
             if(manager)manager.GameOverStarted-=Cancel;
-            if(PausedForReward&&(!manager||!manager.IsGameOver)&&session&&session.State==LessonSession.Phase.Upgrade)session.CloseRewardOverlay(PreviousTimeScale);
+            if(PausedForReward&&(!manager||!manager.IsGameOver)&&session&&session.RewardSelectionOpen)session.CloseRewardOverlay(PreviousTimeScale);
         }
     }
 }

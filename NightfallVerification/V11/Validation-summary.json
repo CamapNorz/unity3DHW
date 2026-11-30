@@ -1,0 +1,61 @@
+{
+  "version": "v11",
+  "date": "2026-11-30",
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v11.unity",
+  "passed": 278,
+  "failed": 0,
+  "reports": [
+    {
+      "file": "UpgradeFlow-20261130-114943.txt",
+      "passed": 28,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1130-20261130-114949.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Arsenal-20261130-114952.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1109-20261130-115007.txt",
+      "passed": 34,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "PlayMode-20261130-115011.txt",
+      "passed": 87,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Difficulty-20261130-115023.txt",
+      "passed": 33,
+      "failed": 0,
+      "complete": true
+    }
+  ],
+  "scope": [
+    "28 new-flow checks exercise the enabled Blood Moon flow and Input System queued keyboard events.",
+    "Original difficulty verification explicitly disables the new component to test the legacy pause variant; the other regression suites use Leisure.",
+    "Controlled EXP, enemy threats, shortened timers and temporary input events are test setup; screenshots are not natural five-minute survival."
+  ],
+  "not_verified": [
+    "Standalone build",
+    "Full five-minute balance",
+    "Physical gamepad or physical keyboard acceptance"
+  ],
+  "preserved": [
+    "v10 scene",
+    "Enemy_v10 prefab",
+    "WeaponSlot_v09 prefab",
+    "Rewards_v09 assets"
+  ]
+}

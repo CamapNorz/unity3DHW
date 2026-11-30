@@ -26,7 +26,7 @@ namespace Nightfall.Lessons
         void Awake(){session=GetComponent<LessonSession>();}
         void Update()
         {
-            if(session.State!=LessonSession.Phase.Playing||session.LastChoiceFrame==Time.frameCount)return;
+            if(session.State!=LessonSession.Phase.Playing||(session.LastChoiceFrame==Time.frameCount&&!session.LiveUpgrades))return;
             for(int i=0;i<3;i++)Cooldowns[i]=Mathf.Max(0,Cooldowns[i]-Time.deltaTime);
             var k=Keyboard.current;
             if(k!=null){

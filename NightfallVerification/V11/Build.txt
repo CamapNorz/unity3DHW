@@ -1,0 +1,2 @@
+v11: banked Blood Moon upgrades, peripheral field choices, dedicated Z/X/C input and optional two-second focus. Earlier scenes preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v11.unity

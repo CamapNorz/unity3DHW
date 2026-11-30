@@ -1,0 +1,29 @@
+Blood Moon banked upgrades, field interface and real Input System checks
+PASS Multiple level gains bank two rewards without changing battle state
+PASS Level-up does not freeze time or show the modal overlay
+PASS A small pending-reward button replaces automatic popups
+PASS The survival timer continues while rewards are banked
+PASS Tab manually opens field choices with optional focus slowdown
+PASS Field selection keeps the battle state and center view visible
+PASS Three peripheral native choice buttons are visible
+PASS Field choices are anchored at the right edge, not over the player
+PASS Real WASD input still moves the player while choosing
+PASS Digit 1 casts the active skill and does not spend a reward
+PASS Category changes preserve both prepared offers
+PASS Tab safely defers choices without consuming a reward
+PASS Reopening preserves exact spell and asset choices
+PASS Repeated open/close cannot refresh focus during its cooldown
+PASS Z spends exactly one reward and advances the remaining queue
+PASS X selects the second option and final choice closes the panel
+PASS The pending mouse button and C third-option input work
+PASS Field growth card applies a real ScriptableObject reward
+PASS Pause defers field selection and preserves its queue
+PASS Resume returns to normal battle without reopening a popup
+PASS Focus can begin from a non-default battle time scale
+PASS Focus expires after two real seconds while battle and selection continue
+PASS Deferring restores the exact previous time scale
+PASS Telegraphed enemy threats continue and can deal damage during field choices
+PASS Blocked healing cannot be offered as an immediately usable reward
+PASS Death clears field choices without restoring battle speed over the result screen
+PASS No runtime errors during upgrade-flow checks
+COMPLETE
