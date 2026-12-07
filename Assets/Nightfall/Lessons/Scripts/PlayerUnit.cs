@@ -16,6 +16,7 @@ public sealed class PlayerUnit : MonoBehaviour
     private PlayerExperience experience;
 
     private bool deathNotified;
+    public PlayerAbilities Abilities { get; private set; }
 
     public event Action<PlayerUnit> Died;
     public event Action<int> LevelChanged;
@@ -37,6 +38,7 @@ public sealed class PlayerUnit : MonoBehaviour
     private void Awake()
     {
         ResolveDependencies();
+        Abilities=GetComponent<PlayerAbilities>();
     }
 
     public float TakeDamage(float damage)
@@ -46,6 +48,7 @@ public sealed class PlayerUnit : MonoBehaviour
             return 0f;
         }
 
+        if(Abilities&&Abilities.isActiveAndEnabled)damage=Abilities.ModifyDamage(damage);
         float actualDamage = status.TakeDamage(damage);
         TryNotifyDeath();
         return actualDamage;

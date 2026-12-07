@@ -1,0 +1,2 @@
+v12: December 7 modular abilities, projectile movement strategies, weighted shared rewards and DOTween UI feedback. Earlier scenes preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v12.unity

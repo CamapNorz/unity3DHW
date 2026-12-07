@@ -19,9 +19,9 @@ namespace Nightfall.Lessons
         public void DrawChoices()
         {
             assetChoices.Clear();candidates.Clear();
-            foreach(var reward in rewards)if(reward&&reward.CanApply(Stats)&&!candidates.Contains(reward))candidates.Add(reward);
+            foreach(var reward in rewards)if(reward&&reward.Weight>0&&reward.CanApply(Stats)&&!candidates.Contains(reward))candidates.Add(reward);
             if(candidates.Count==0){Cancel();session.CloseRewardOverlay(PreviousTimeScale);return;}
-            for(int i=0;i<3&&candidates.Count>0;i++){int n=Random.Range(0,candidates.Count);assetChoices.Add(candidates[n]);candidates.RemoveAt(n);}
+            for(int i=0;i<3&&candidates.Count>0;i++){int n=RewardWeightedPicker.PickIndex(candidates);if(n<0)break;assetChoices.Add(candidates[n]);candidates.RemoveAt(n);}
         }
         public void ChooseAsset(int index)
         {

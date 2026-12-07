@@ -106,7 +106,7 @@ namespace Nightfall.Lessons
             foreach(var e in GameManager.Instance.Enemies){if(!e||e.IsDead||(ignore!=null&&ignore.Contains(e)))continue;float d=(e.transform.position-p).sqrMagnitude;if(d<best){best=d;found=e;}}
             return found;
         }
-        void Hit(EnemyUnit enemy,float damage){HitCount++;DamageDealt+=enemy.TakeDamage(damage);}
+        void Hit(EnemyUnit enemy,float damage){HitCount++;float actual=enemy.TakeDamage(damage);DamageDealt+=actual;if(actual>0&&session.player.Abilities)session.player.Abilities.Context.PublishDamageDealt(enemy,actual,enemy.IsDead);}
         static float SegmentDistance(Vector3 p,Vector3 a,Vector3 b){p.y=a.y=b.y=0;Vector3 ab=b-a;return Vector3.Distance(p,a+ab*Mathf.Clamp01(Vector3.Dot(p-a,ab)/ab.sqrMagnitude));}
     }
 }

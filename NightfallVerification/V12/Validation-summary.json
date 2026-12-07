@@ -1,0 +1,80 @@
+{
+  "version": "v12",
+  "date": "2026-12-07",
+  "scene": "Assets/Nightfall/Lessons/Generated/Nightfall_v12.unity",
+  "unity": "6000.6.2f1",
+  "passed": 322,
+  "failed": 0,
+  "reports": [
+    {
+      "file": "Course1207-20261207-121905.txt",
+      "passed": 44,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1130-20261207-121613.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Arsenal-20261207-121616.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1109-20261207-121631.txt",
+      "passed": 34,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "PlayMode-20261207-121635.txt",
+      "passed": 87,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "UpgradeFlow-20261207-121646.txt",
+      "passed": 28,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Difficulty-20261207-121652.txt",
+      "passed": 33,
+      "failed": 0,
+      "complete": true
+    }
+  ],
+  "source_materials": [
+    "2261207.zip: Lesson01, 17 slides and ability framework source",
+    "Lesson02_Weights.zip: Lesson02, 17 slides and weighted picker source",
+    "Standalone SpecialAbilityData.cs: direct UpgradeReward inheritance"
+  ],
+  "video_review": {
+    "playlist": "https://www.youtube.com/playlist?list=PLC11h6oXMBUk",
+    "videos": [
+      "efuSdOW-Sic",
+      "3307O9cB3CA",
+      "YmCwYLhrn6U",
+      "M0yEvhVo9KA"
+    ],
+    "scope": "Playlist inventory and visual samples; first recording has no captions. Not a complete transcript or full narrated review."
+  },
+  "dependencies": {
+    "DOTween": "1.3.045 official free package, utility setup completed",
+    "integrity_report": "DOTween-package-integrity.json"
+  },
+  "isolation": [
+    "The November 30 reward suite uses the nine ordinary v12 rewards as a baseline subset.",
+    "The original difficulty suite disables banked upgrade flow to verify the old paused choice variant.",
+    "Other suites verify the enabled Blood Moon flow and new eleven-item ability pool separately."
+  ],
+  "limits": [
+    "Controlled EXP, damage, temporary pools and shortened timers; no full five-minute balance acceptance.",
+    "No standalone build or physical gamepad acceptance."
+  ]
+}

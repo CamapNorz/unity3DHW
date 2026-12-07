@@ -7,6 +7,7 @@ namespace Nightfall.Lessons
     {
         [SerializeField,Min(0)] float healthDelta=20,damageDelta=2,moveSpeedDelta=.5f;
         PlayerUnit player;PlayerMovement movement;
+        public PlayerAbilities Abilities { get; private set; }
         public float DamageBonus { get; private set; }
         public float RangeBonus { get; private set; }
         public float AttackIntervalMultiplier { get; private set; }=1;
@@ -30,7 +31,7 @@ namespace Nightfall.Lessons
         public float DamageDelta=>damageDelta;
         public float MoveSpeedDelta=>moveSpeedDelta;
         public readonly int[] Ranks=new int[3];
-        void Awake(){player=GetComponent<PlayerUnit>();movement=GetComponent<PlayerMovement>();if(!weaponSlots)weaponSlots=GetComponentInChildren<WeaponSlotController>(true);}
+        void Awake(){player=GetComponent<PlayerUnit>();Abilities=GetComponent<PlayerAbilities>();movement=GetComponent<PlayerMovement>();if(!weaponSlots)weaponSlots=GetComponentInChildren<WeaponSlotController>(true);}
         public bool Apply(PlayerUpgradeType type)
         {
             if(!player||!movement||player.IsDead||(int)type<0||(int)type>2)return false;

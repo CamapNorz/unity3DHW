@@ -1,0 +1,127 @@
+{
+  "source": "https://dotween.demigiant.com/downloads/DOTween_1_3_045.zip",
+  "note": "Official setup removes its bootstrap DOTweenUpgradeManager files; the original archive remains in workspace artifacts.",
+  "zip_sha256": "32eba5c48520a541775d00cb396e18975b83587ba79175dbb878d753725ba5d9",
+  "files": [
+    {
+      "file": "DOTween/DOTween.dll",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/DOTween.dll.mdb",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/DOTween.XML",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/readme.txt",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/DOTweenEditor.dll",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/DOTweenEditor.dll.mdb",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/DOTweenEditor.XML",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/DOTweenUpgradeManager.dll",
+      "present": false,
+      "unchanged": false
+    },
+    {
+      "file": "DOTween/Editor/DOTweenUpgradeManager.dll.mdb",
+      "present": false,
+      "unchanged": false
+    },
+    {
+      "file": "DOTween/Editor/DOTweenUpgradeManager.XML",
+      "present": false,
+      "unchanged": false
+    },
+    {
+      "file": "DOTween/Editor/Imgs/DOTweenIcon.png",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/Imgs/DOTweenMiniIcon.png",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/Imgs/Footer.png",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/Imgs/Footer_dark.png",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Editor/Imgs/Header.jpg",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModuleAudio.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModuleEPOOutline.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModulePhysics.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModulePhysics2D.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModuleSprite.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModuleUI.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModuleUIToolkit.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModuleUnityVersion.cs",
+      "present": true,
+      "unchanged": true
+    },
+    {
+      "file": "DOTween/Modules/DOTweenModuleUtils.cs",
+      "present": true,
+      "unchanged": true
+    }
+  ]
+}

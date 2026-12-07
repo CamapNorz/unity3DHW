@@ -155,7 +155,9 @@ public sealed class WeaponSlot : MonoBehaviour
             projectile.SetDamage(projectileTemplate.Damage+(playerUpgradeStats?playerUpgradeStats.DamageBonus:0));
             projectile.SetLifetime(projectileTemplate.Lifetime*(playerUpgradeStats?playerUpgradeStats.ProjectileLifetimeMultiplier:1));
             projectile.DamageMultiplier=LessonSession.Instance ? LessonSession.Instance.DamageMultiplier : 1;
-            projectile.GetComponent<Rigidbody>().linearVelocity=shotDirection*EffectiveProjectileSpeed;
+            projectile.SetMovement(new LinearProjectileMovement(shotDirection*EffectiveProjectileSpeed));
+            var abilities=playerUpgradeStats?playerUpgradeStats.Abilities:null;
+            if(abilities&&abilities.isActiveAndEnabled){projectile.BindOwner(abilities.Context);abilities.Context.PublishProjectile(projectile,playerUpgradeStats.ProjectileSpeedMultiplier);}
             ShotsFired++;
         }
     }

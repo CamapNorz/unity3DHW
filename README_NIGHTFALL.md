@@ -1,13 +1,13 @@
 # NIGHTFALL 暗夜生還者
 
-更新日期：2026-11-30。主專案：`hw1005`。目前遊玩版本：**v11**。
+更新日期：2026-12-07。主專案：`hw1005`。目前遊玩版本：**v12**。
 
 這是一個 Unity 6 的 3D 生存遊戲。玩家在持續生成的墓園地圖移動，自動攻擊敵人，擊殺後獲得經驗，從三個選項選擇升級，並用數字鍵施放固有技能。生存五分鐘後出現夜之領主，擊敗頭目獲勝，玩家死亡則結算。
 
 ## 開啟與執行
 
 1. 在 Unity Hub 開啟本資料夾 `hw1005`，使用 **Unity 6000.6.2f1**。
-2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v11.unity`，或選 Unity 選單 **Nightfall v11 → Open updated scene**。
+2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v12.unity`，或選 Unity 選單 **Nightfall v12 → Open updated scene**。
 3. 按 Play，在開始畫面選難度，再點「開始狩獵」或按 Enter。
 4. 若鍵盤沒有反應，先點 Game 視窗取得焦點。
 
@@ -70,6 +70,18 @@
 | 永夜銘文 | 每級日蝕領域與冰霜減速持續時間 +20% |
 
 新增七種升級最高 Lv.5，滿級後移出候選池。四種新自動攻擊的進階數值見 [v06 法術說明](Documentation/README_Nightfall_v06.md)。血色護陣仍依既有教材規則計算。
+
+## 20261207 特殊能力與加權獎勵
+
+兩個 ZIP 中各有 17 頁簡報，已連同程式碼、獨立 `SpecialAbilityData.cs` 整合。播放清單四段錄影已開啟並抽查 Git、簡報與 DOTween 安裝畫面；沒有字幕的部分未宣稱取得完整逐字稿或逐句觀看。
+
+「成長與能力」池保留九個既有 SO 獎勵，加入**月蝕環繞**和**回聲護幕**，全部先篩選有效性、排除零權重、去重，再加權不放回抽三項，不保留特殊能力名額。一般獎勵 Weight 為 10，能力獎勵為 1；0 可停用該項，全部設 1 即等權重。實際出現率隨有效候選池改變。
+
+月蝕環繞讓每四發普通魔彈中的一發改為繞身飛行，半徑 3 公尺、最多 2.8 秒。回聲護幕每六秒減少一次來襲傷害 35%，實際擊殺可縮短冷卻；不增加回血。能力一局同型只取得一次。
+
+架構提供玩家 Tick、IncomingDamage、ProjectileSpawned、DamageDealt 四種通用擴充點；投射物使用可替換移動策略，回收清除策略與擁有者。新能力不用修改管理器。獨立 CS 的較新版本已支援 Data 直接作為 UpgradeReward；預設資產採包裝型獎勵以配合權重教材。
+
+DOTween 官方免費套件已匯入並完成設定，升級卡片以非縮放時間播放短進場動畫，維持血月不強制跳選單的操作。詳見 [12/7 逐項對照、SO 安裝與設定](Documentation/CourseCoverage_v12.md)。
 
 ## v11 血月升級不中斷
 
@@ -185,10 +197,11 @@ hw1005/
 │   ├── Course1109/    等級成長、獨立計時與新增教材驗證
 │   ├── Course1123/    事件式升級佇列與本局數值
 │   ├── Course1130/    ScriptableObject 獎勵、卡片與擴充驗證
+│   ├── Course1207/    特殊能力、移動策略、權重、DOTween 卡片動畫與驗證
 │   ├── Editor/        場景建立、開啟及驗證命令橋接
 │   ├── Difficulty/    難度規則、戰術敵人、預告威脅與驗證
 │   ├── UpgradeFlow/   血月累積升級、側邊介面與按鍵驗證
-│   └── Generated/     v04～v11 場景、Prefab、材質與控制器
+│   └── Generated/     v04～v12 場景、Prefab、材質與控制器
 ├── Documentation/     歷版說明、教材對照與修改前備份
 ├── NightfallVerification/  各版本 Play Mode 紀錄與截圖
 ├── Packages/           Unity 套件依賴
@@ -233,7 +246,7 @@ hw1005/
 
 ## 驗證、版本與限制
 
-當前證據資料夾為 `NightfallVerification/V11/`，最終報告入口為 `Validation-summary.json`。本輪重新執行戰鬥、技能、成長、11/30 獎勵及原難度機制檢查，另有血月累積升級與實際 Input System 按鍵事件測試。原難度機制測試停用新流程，分別驗證兩種升級規則；不是整場五分鐘或所有成形組合的平衡保證。歷版紀錄保留。
+當前證據資料夾為 `NightfallVerification/V12/`，最終報告入口為 `Validation-summary.json`。本輪重新執行既有戰鬥、技能、成長、11/30 獎勵、血月操作與難度檢查，另有 12/7 特殊能力、加權抽樣、物件池和 DOTween 動畫驗證。11/30 的九種獎勵測試使用原九項子集，原難度測試停用新升級流程；兩者均屬明確隔離的回歸檢查。不是整場五分鐘或所有成形組合的平衡保證。
 
 2026-11-09 v07 Play Mode 結果：新增教材 **34 PASS**、原有戰鬥／教材 **87 PASS**、技能／升級 **48 PASS**，共 **169 PASS、0 FAIL**，三份報告均為 COMPLETE，沒有執行錯誤。遊戲視窗已檢查上方計時、升級與技能 UI；文件內部連結已檢查。
 
@@ -244,7 +257,7 @@ hw1005/
 - 頭目觸發採縮短時間測試，不代表完整五分鐘平衡實玩。實體手把、打包執行檔及長時間效能未作本輪驗收。
 - 目前沒有存檔、排行榜或商店。教材本次也未要求新增這些功能。
 
-v11 使用獨立場景，沿用 `Enemy_v10.prefab`、`WeaponSlot_v09.prefab` 與 Rewards_v09 資產。升級節奏修改前備份在 `Documentation/Backup_v10_UpgradeFlow/`，難度修改前備份在 `Documentation/Backup_v09_Difficulty/`。舊場景、原敵人 Prefab、素材及歷史文件保留；既有 11/30、11/23、11/09 備份仍在各版 Documentation 子資料夾。外觀沿用既有素材，介面與技能配色避開綠色。
+v12 使用獨立場景與 Rewards_v12，沿用 `Enemy_v10.prefab`、`WeaponSlot_v09.prefab`；舊 Rewards_v09 資產沒有改寫。12/7 修改前的程式與文件備份在 `Documentation/Backup_v11_20261207/`。歷版場景、素材及備份保留。DOTween 匯入用的三個 UpgradeManager 檔案由官方 Setup 自動清理，完整原始 ZIP 保留在工作區 `artifacts/course1207-source-review/`；其他供應商檔案逐位元核對未變更。介面與遊戲特效避開綠色。
 
 ## GitHub
 

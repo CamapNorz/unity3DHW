@@ -17,3 +17,4 @@
 *.ogg binary
 *.ttf binary
 *.otf binary
+Assets/Plugins/Demigiant/DOTween/** -text

@@ -156,7 +156,7 @@ namespace Nightfall.Lessons
             if(!ward){ward=new GameObject("Blood ward").transform;for(int i=0;i<3;i++){var blade=SurvivorGame.Shape(PrimitiveType.Cube,"Ward blade",wardMaterial,ward);blade.transform.localPosition=Quaternion.Euler(0,i*120,0)*Vector3.forward*2.6f;blade.transform.localScale=new Vector3(.15f,.15f,.9f);}}
             ward.position=player.transform.position+Vector3.up;ward.Rotate(0,Time.deltaTime*150,0);
             wardTimer-=Time.deltaTime;if(wardTimer>0)return;wardTimer=.5f;
-            foreach(var e in GameManager.Instance.Enemies.ToArray())if(e&&!e.IsDead&&Vector3.Distance(e.transform.position,player.transform.position)<3.1f)e.TakeDamage(10*WardLevel);
+            foreach(var e in GameManager.Instance.Enemies.ToArray())if(e&&!e.IsDead&&Vector3.Distance(e.transform.position,player.transform.position)<3.1f){float actual=e.TakeDamage(10*WardLevel);if(actual>0&&player.Abilities)player.Abilities.Context.PublishDamageDealt(e,actual,e.IsDead);}
         }
         public void RestorePickup(bool chest){player.Heal(chest?35:1);if(chest)Notice="RELIC FOUND / +35 HP";}
     }
