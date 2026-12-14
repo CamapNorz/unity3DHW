@@ -1,0 +1,47 @@
+December 7 abilities, weighted rewards, movement strategy and DOTween runtime checks
+PASS Eleven shared rewards retain nine ordinary items and add two special abilities
+PASS Copied v12 ordinary weights are 10 and special weights are 1
+PASS PlayerUnit, stats and manager share the same ability component
+PASS Standalone ability-data revision directly inherits the reward base
+PASS Untouched v09 assets retain default equal weight without rewriting their files
+PASS A fresh run begins without acquired special abilities
+PASS Damage is unchanged when no special ability is acquired
+OBSERVATION 6000 seeded first draws, weights 6:3:1 = 3603,1771,626
+PASS Seeded first-draw distribution follows 6:3:1 within declared broad bounds
+PASS Zero-weight rewards never appear in a weighted pick
+PASS An all-zero picker returns no index
+PASS Summed large weights do not overflow a signed integer
+PASS The real draw filters nulls and duplicates, then samples without replacement
+PASS A singleton positive pool renders exactly one real choice card
+PASS An all-zero pool skips its remaining budget and restores the captured time scale
+PASS Generated ability data and wrapper reward references are valid
+PASS The actual native reward card binds the ability title and description
+PASS DOTween card animation is attached to the paused reward UI
+PASS DOTween finishes at normal scale while gameplay time is paused
+PASS Choosing an ability uses the existing queue and consumes one reward
+PASS Acquisition excludes both wrapper and direct-data duplicates
+PASS Another data asset of the same ability type cannot bypass duplicate prevention
+PASS Acquired special abilities are removed before drawing ordinary rewards
+PASS Incoming-damage modifiers run sequentially in subscription order
+PASS Final incoming damage is clamped at zero
+PASS Every real weapon shot publishes exactly one player-owned spawn event
+PASS The ability replaces exactly every fourth shot strategy, preserving the other shots
+PASS Movement replacement leaves the existing damage formula intact
+PASS The orbit strategy advances the actual Rigidbody above the ground
+PASS Pool return clears movement strategy and owner context
+PASS The same recycled orbit shot can become a clean owner-free linear shot
+PASS The reuse check exercised the same pooled instance
+PASS Player projectile hit reports actual damage once and an accurate kill flag
+PASS Unattributed enemy damage does not masquerade as player projectile damage
+PASS Overkill reports only actual remaining health and the real kill
+PASS Existing active spells also publish player-owned actual damage and kills
+PASS The supplied direct-data reward base also acquires a distinct ability
+PASS Ward modifies one real hit, then respects its cooldown
+PASS The generic Tick hook recharges the ward runtime
+PASS The actual-damage kill hook shortens the ward runtime cooldown
+PASS Disabling the ability component clears runtimes and their modifiers
+PASS Disabled runtimes leave no stale acquisition records
+PASS Ability ticks freeze during an explicit battle pause
+PASS Ability ticks resume with real battle frames
+PASS No runtime errors during December 7 feature checks
+COMPLETE

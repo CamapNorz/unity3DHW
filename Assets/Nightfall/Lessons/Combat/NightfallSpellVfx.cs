@@ -18,6 +18,7 @@ namespace Nightfall.Lessons
         Color tint;
         Vector3 origin,direction;
         NightfallArsenal arsenal;
+        bool enhanced;NightfallLayeredEffect visual;int visualLease;
         static NightfallSpellVfx Create(string name,Vector3 p,Color color,float seconds,int mode)
         {
             if(active.Count>=72){int index=active.FindIndex(f=>f&&f.kind!=4&&f.kind!=5);if(index>=0){var oldest=active[index];active.RemoveAt(index);oldest.gameObject.SetActive(false);Destroy(oldest.gameObject);}}
@@ -29,7 +30,7 @@ namespace Nightfall.Lessons
             }
             var fx=new GameObject(name).AddComponent<NightfallSpellVfx>();fx.transform.position=p;fx.origin=p;fx.tint=color;fx.life=seconds;fx.kind=mode;active.Add(fx);return fx;
         }
-        void OnDestroy(){active.Remove(this);if(active.Count==0&&shared){Destroy(shared);shared=null;if(feather)Destroy(feather);feather=null;}}
+        void OnDestroy(){if(visual&&visual.Lease==visualLease)visual.Release();active.Remove(this);if(active.Count==0&&shared){Destroy(shared);shared=null;if(feather)Destroy(feather);feather=null;}}
         LineRenderer Line(float width,Color color,int count)
         {
             var go=new GameObject("Energy filament");go.transform.SetParent(transform,false);var l=go.AddComponent<LineRenderer>();l.sharedMaterial=shared;l.useWorldSpace=false;l.positionCount=count;l.widthMultiplier=width;l.numCapVertices=3;l.startColor=color;l.endColor=color;l.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;l.receiveShadows=false;lines.Add(l);return l;
@@ -38,29 +39,35 @@ namespace Nightfall.Lessons
         {for(int i=0;i<l.positionCount;i++){float a=(rotate+arc*i/(l.positionCount-1))*Mathf.Deg2Rad;l.SetPosition(i,new Vector3(Mathf.Cos(a)*r,y,Mathf.Sin(a)*r));}}
         public static void Ring(Vector3 p,float radius,Color color,float life)
         {
+            if(NightfallVfxDirector.Ready){NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Wave,p,radius,color,life);return;}
             var fx=Create("Expanding spell wave",p,color,life,0);fx.radius=radius;fx.Line(.15f,color,65);fx.Line(.045f,Color.white,65);fx.Line(.08f,color,65);
         }
         public static void Lightning(Vector3 from,Vector3 to)
         {
+            if(NightfallVfxDirector.Ready){NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Lightning,from,1,Ice,.32f,to-from);return;}
             var fx=Create("Forked lightning",from,Ice,.32f,1);var l=fx.Line(.09f,Ice,11);var core=fx.Line(.025f,Color.white,11);
             for(int i=0;i<11;i++){var p=Vector3.Lerp(Vector3.zero,to-from,i/10f);if(i>0&&i<10)p+=Random.insideUnitSphere*.32f;l.SetPosition(i,p);core.SetPosition(i,p);}
         }
         public static void Beam(Vector3 from,Vector3 to,Color color,float width,float life)
         {
+            if(NightfallVfxDirector.Ready){NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Beam,from,width,color,life,to-from);return;}
             var fx=Create("Thunder lance",from,color,life,1);var l=fx.Line(width,color,2);l.SetPosition(0,Vector3.zero);l.SetPosition(1,to-from);var core=fx.Line(width*.18f,Color.white,2);core.SetPosition(0,Vector3.zero);core.SetPosition(1,to-from);
         }
         public static void Burst(Vector3 p,float radius,Color color,int count)
         {
+            if(NightfallVfxDirector.Ready){NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Burst,p,radius,color,.65f);return;}
             var fx=Create("Spell sparks",p,color,.65f,2);fx.radius=radius;
             for(int i=0;i<count;i++){var l=fx.Line(.04f,color,2);Vector3 d=Quaternion.Euler(0,i*360f/count,0)*Vector3.forward;d.y=Random.Range(.08f,.55f);l.SetPosition(0,d*.3f);l.SetPosition(1,d*.55f);}
         }
         public static void Slash(Vector3 p,Vector3 forward,float radius)
         {
+            if(NightfallVfxDirector.Ready){NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Slash,p,radius,Violet,.45f,forward);return;}
             var fx=Create("Crescent reaper",p+Vector3.up*.9f,Violet,.45f,3);fx.radius=radius;fx.direction=forward;fx.Line(.26f,Violet,41);fx.Line(.05f,Color.white,41);
         }
         public static void Field(Vector3 p,float radius,float duration,NightfallArsenal owner)
         {
             var fx=Create("Eclipse sanctuary",p,Violet,duration,4);fx.radius=radius;fx.arsenal=owner;
+            if(NightfallVfxDirector.Ready){fx.enhanced=true;fx.visual=NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Field,p,radius,Violet,duration);fx.visualLease=fx.visual?fx.visual.Lease:0;return;}
             fx.Line(.12f,Violet,65);fx.Line(.05f,Crimson,65);fx.Line(.07f,Violet,25);
             for(int i=0;i<8;i++)fx.Line(.08f,Violet,2);
             Ring(p,radius,Violet,.6f);
@@ -68,12 +75,22 @@ namespace Nightfall.Lessons
         public static void Meteor(Vector3 p,float radius,float damage,NightfallArsenal owner)
         {
             var fx=Create("Falling star telegraph",p,Fire,.75f,5);fx.radius=radius;fx.damage=damage;fx.arsenal=owner;
+            if(NightfallVfxDirector.Ready){fx.enhanced=true;fx.visual=NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Meteor,p,radius,Fire,.75f);fx.visualLease=fx.visual?fx.visual.Lease:0;return;}
             fx.Line(.06f,Fire,65);fx.Line(.60f,Fire,2);fx.Line(.10f,Color.white,2);fx.Line(.45f,Fire,17);
         }
         void Update()
         {
             // Upgrade, pause and results freeze both damage and effect lifetime.
             if(Time.timeScale==0)return;
+            if(enhanced){
+                age+=Time.deltaTime;
+                if(kind==4){tick-=Time.deltaTime;if(tick<=0&&arsenal){tick=.5f;arsenal.FieldTick(origin,radius);}}
+                if(age>=life){
+                    if(kind==5&&arsenal){arsenal.DamageCircle(origin,radius,damage,0);NightfallVfxDirector.Emit(NightfallLayeredEffect.Style.Impact,origin,radius,Fire,.75f);Burst(origin+Vector3.up*.5f,radius,Fire,32);}
+                    Destroy(gameObject);
+                }
+                return;
+            }
             age+=Time.deltaTime;float t=Mathf.Clamp01(age/life),fade=1-t;
             if(kind==0){for(int i=0;i<lines.Count;i++)Circle(lines[i],radius*Mathf.Sin(t*Mathf.PI*.5f)*(1-i*.045f),.15f+i*.12f);}
             else if(kind==2){foreach(var l in lines){Vector3 d=l.GetPosition(1).normalized;l.SetPosition(0,d*(.3f+t*radius));l.SetPosition(1,d*(.65f+t*radius));}}

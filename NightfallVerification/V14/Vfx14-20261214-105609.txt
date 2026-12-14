@@ -1,0 +1,19 @@
+v14 layered visual and lifecycle verification
+PASS Scene owns all generated textures and shared materials
+PASS Custom energy shader is supported by the current graphics API
+PASS Reusable quad, crystal, meteor and halo meshes are serialized
+PASS Cosmetic creation does not consume gameplay random state
+PASS Blood wave uses multiple image/mesh layers and real particles
+PASS Pause freezes visual animation age
+PASS Repeated same-style casts reuse a visual actor
+PASS Burst stress respects the configured cosmetic actor cap
+PASS Persistent enhanced field retains actual damage ticks under visual stress
+PASS Replacing cosmetic actors never cancels field damage controller
+PASS New meteor visuals do not advance delayed damage
+PASS Enhanced meteor retains original 0.75 second impact damage
+PASS Scene projectile has a crystal head and ribbon trail
+PASS Pool return clears ribbon positions and emission
+PASS All transient effects and gameplay controllers finish cleanly
+FAIL Bloom has a controlled intensity budget
+PASS No runtime errors or exceptions
+COMPLETE

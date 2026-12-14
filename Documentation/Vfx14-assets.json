@@ -1,0 +1,58 @@
+{
+  "source": "Built-in image_gen",
+  "originalsPreserved": true,
+  "items": [
+    {
+      "file": "BloodShockwave_v01.png",
+      "sha256": "fffbf39252a4e70ed4d63852f79edaa673fe986b3df6e07b833f3dc0ddf349cd",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "CrescentSlash_v01.png",
+      "sha256": "081e1672e828d7f0b769f06322408c4b6ab63c1dab020c290549f4f9b2c12450",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "EclipseSigil_v01.png",
+      "sha256": "2ea5c90ab4ffe8830f92d62b81ee239406791f5592f409e25131323b07d23477",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "LightningLance_v01.png",
+      "sha256": "4677f973b057a6b7e0227cfd0fbddaad51d8b7e838933a2d252f26b5f356ed45",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    }
+  ]
+}

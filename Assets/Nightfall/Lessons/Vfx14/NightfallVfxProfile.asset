@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2619efbdf67110e4786c656dba3a6cce, type: 3}
+  m_Name: NightfallVfxProfile
+  m_EditorClassIdentifier: Assembly-CSharp::Nightfall.Lessons.NightfallVfxProfile
+  blood: {fileID: 2100000, guid: c74161ccfedfa2a45a4a0784454ba64a, type: 2}
+  sigil: {fileID: 2100000, guid: 27f885afd610e9f4dad7b201025e7a1d, type: 2}
+  crescent: {fileID: 2100000, guid: 5e9a3c2bf90b6aa4c96172291d771f74, type: 2}
+  lance: {fileID: 2100000, guid: 9db6f922be9e35948922e23f251110a7, type: 2}
+  energy: {fileID: 2100000, guid: 39fb85d7d1be17c45b57079dc1b7743c, type: 2}
+  smoke: {fileID: 2100000, guid: 792ee239c8d09734abdd37590755422b, type: 2}
+  quad: {fileID: 4300000, guid: 359a750fd06361444839f742ac3b179a, type: 2}
+  crystal: {fileID: 4300000, guid: aa6e548dfabfcca479875f2fee841247, type: 2}
+  rock: {fileID: 4300000, guid: 590ba4ed692cf124f8fe2c575b9cd5c5, type: 2}
+  halo: {fileID: 4300000, guid: 7c9047bc276efda47a3ffc28c5c219cd, type: 2}
+  brightness: 1.45
+  maximumEffects: 40
+  maximumParticlesPerEffect: 56
+  bloodColor: {r: 1, g: 0.045, b: 0.17, a: 1}
+  iceColor: {r: 0.28, g: 0.58, b: 1, a: 1}
+  violetColor: {r: 0.57, g: 0.15, b: 1, a: 1}
+  fireColor: {r: 1, g: 0.24, b: 0.035, a: 1}

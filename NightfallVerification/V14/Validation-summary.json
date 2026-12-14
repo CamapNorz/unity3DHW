@@ -1,0 +1,44 @@
+{
+  "version": "v14",
+  "date": "2026-12-14",
+  "unity": "6000.6.2f1",
+  "passed": 158,
+  "failed": 0,
+  "reports": [
+    {
+      "file": "Vfx14-20261214-105927.txt",
+      "passed": 17,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Arsenal-20261214-105932.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1207-20261214-105946.txt",
+      "passed": 44,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "UpgradeFlow-20261214-105948.txt",
+      "passed": 28,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1214-20261214-105953.txt",
+      "passed": 21,
+      "failed": 0,
+      "complete": true
+    }
+  ],
+  "gallery": "Gallery-20261214-105955",
+  "showcase": "Nightfall_v14_Showcase.mp4",
+  "scope": "Controlled Play Mode, VFX lifecycle stress and staged actual-engine visual gallery. Not full five-minute natural survival, standalone or multi-device performance verification.",
+  "art": "Four generated RGBA textures plus Unity meshes, shared shader, particles and trails. No local 3D AI.",
+  "iterationNote": "Early MaterialPropertyBlock initialization exception and unsaved Bloom subasset were corrected. Earlier evidence retained; counts use only latest completed reports."
+}

@@ -1,0 +1,2 @@
+v14 layered VFX, generated RGBA art, crystals, debris, pooled visual actors, projectile ribbons and controlled bloom. Gameplay timings preserved.
+Assets/Nightfall/Lessons/Generated/Nightfall_v14.unity

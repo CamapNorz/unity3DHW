@@ -1,0 +1,23 @@
+December 14 pooled feedback runtime checks
+PASS Zero and negative damage emit no feedback
+PASS Actual damage reaches TMP digits exactly once
+PASS A surviving hit starts a flash tween
+PASS Damage number rises and fades
+PASS Repeated hit restarts flash
+PASS Flash finishes and restores property blocks
+PASS Manual pause freezes battle clock and damage animation
+PASS Lethal Damaged event precedes immediate pool recycling
+PASS Overkill displays remaining health rather than raw damage
+PASS Death ghost survives independently after enemy recycle
+PASS Death prefab contains no gameplay or physics components
+PASS Pool deactivation cancels flash
+PASS Valid death counts once and retains original experience award
+PASS Repeated damage on a dead pooled unit is ignored
+PASS Independent death visual shrinks
+PASS Completed DOTween effects clean up all temporary visuals
+PASS Re-enabled pooled enemy has exactly one feedback subscription
+PASS Pause and result expose valid return-to-title navigation
+PASS Normal difficulty retains explicit upgrade state
+PASS Manual pause/resume cannot dismiss an upgrade modal
+PASS No runtime errors or exceptions
+COMPLETE

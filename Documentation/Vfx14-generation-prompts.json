@@ -1,0 +1,23 @@
+{
+  "tool": "Built-in image_gen",
+  "transparentBackground": true,
+  "files": [
+    {
+      "file": "BloodShockwave_v01.png",
+      "prompt": "Use case: stylized-concept. Asset type: production game VFX texture, one square transparent RGBA energy shockwave ring for a 3D dark fantasy vampire survival game, viewed exactly orthographically from above. One single centered circular shockwave, radial composition occupying 85 percent of the canvas, with fully transparent empty center and transparent outside. Blood-red and crimson wisps curl tangentially around a thin broken circular rim, white-hot ivory fine highlights at the rim, dark red smoky dissipating edges and a few isolated outward sparks. Organic torn filament detail, elegant supernatural fluid motion, sharp readable silhouette, restrained high contrast, professional hand-painted action RPG particle texture. Flat texture sprite only, no scene, no character, no ground, no perspective, no labels, no border, no logo. No green, no teal. The center must remain a large clear transparent hole (about 60 percent diameter); avoid a filled disk or central symbol. Preserve genuine transparent alpha around each wisp. Square 1024x1024 or larger."
+    },
+    {
+      "file": "EclipseSigil_v01.png",
+      "prompt": "Use case: stylized-concept. Asset type: one production RGBA VFX texture for a spectacular dark fantasy vampire game. Exactly orthographic top view of a single perfectly centered circular arcane eclipse seal, 1024 square or larger. Genuine transparent background, mostly transparent center (large empty hole) and transparent exterior. Intricate concentric antique gold and luminous violet broken circles, elegant sharp Gothic radial ornament, twelve tiny abstract celestial sigils evenly spaced, four large long compass spikes, delicate concentric orbital linework, a narrow white-violet luminous edge and subtle smoky violet wisps. Sophisticated forbidden celestial magic, premium action RPG quality, ornate but clearly legible at small scale. Keep all geometry inside 90 percent of canvas. No perspective, no scene, no ground, no characters, no text labels, no letters, no logo, no watermark, no green, no cyan. Center is empty transparent, no painted dark background. Flat usable particle texture."
+    },
+    {
+      "file": "CrescentSlash_v01.png",
+      "prompt": "Use case: stylized-concept. Asset type: one production transparent RGBA VFX sprite for a spectacular action RPG crescent slash. One single massive sweeping crescent energy blade seen front-on, curving from the lower left through the upper middle to the lower right, crescent opening downwards, broad at the apex, both ends tapered to needle points. Brilliant ivory-white sharp cutting edge, layered pale violet and deep amethyst trailing filaments, tiny gold sparks, ragged spectral flame trailing inward, multiple finer echo arcs closely following the main crescent. Sharp premium hand-painted game VFX, dramatic thick luminous energy but a readable crescent silhouette, transparent empty center and genuine transparent background, isolated flat sprite filling 85 percent of square canvas with safe margins. No environment, no character, no physical weapon, no text, no logo, no border, no green, no teal. The crescent must be a single open arc, not a complete circle."
+    },
+    {
+      "file": "LightningLance_v01.png",
+      "prompt": "Use case: stylized-concept. Asset type: single transparent RGBA game VFX sprite, horizontal lightning lance / electric energy beam for a spectacular premium dark fantasy action RPG. A single elongated elegant energy spear runs perfectly horizontally through the middle of a square canvas, from x=8% to x=92%, and occupies only the middle 28% of canvas height. Left end is a small bright ignition flare, long continuous tapered ivory-white energy core travels left to right, the right end narrows to a razor sharp spear tip. Around the core, layered twisting sapphire-blue and violet lightning filaments, soft electric corona, curling branching tiny arcs and scattered luminous shards. Highly detailed hand-painted game particle texture, organic flowing electricity and fine turbulence, not a polygon zigzag line. Front-on flat sprite, transparent area above and below and genuine alpha, isolated with safe margins, no character, no background, no ground, no weapon handle, no text, no logos, no green, no teal. Horizontal length must dominate, narrow vertical silhouette. White bright core, blue and amethyst edges."
+    }
+  ],
+  "notes": "Original generated RGBA PNGs copied without image edits. Unity import uses a 1024 maximum texture size. Crystal, debris and halo meshes are generated in Unity, not by a local 3D AI."
+}
