@@ -18,3 +18,4 @@
 *.ttf binary
 *.otf binary
 Assets/Plugins/Demigiant/DOTween/** -text
+"Assets/TextMesh Pro/**" -text

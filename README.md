@@ -1,6 +1,6 @@
 # NIGHTFALL 暗夜生還者
 
-Unity 6 的 3D 生存遊戲課程專案，目前版本 **v12（2026-12-07）**。
+Unity 6 的 3D 生存遊戲課程專案，目前版本 **v13（2026-12-14）**。
 
 在無限墓園中移動、自動施法、擊殺升級，並用數字鍵施放固有技能。生存五分鐘後挑戰夜之領主。
 
@@ -8,13 +8,15 @@ Unity 6 的 3D 生存遊戲課程專案，目前版本 **v12（2026-12-07）**�
 
 1. Clone 本儲存庫後，將根目錄加入 Unity Hub。
 2. 使用 **Unity 6000.6.2f1** 開啟，等待套件與素材匯入。
-3. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v12.unity`，或選單 **Nightfall v12 → Open updated scene**。
+3. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_Title_v13.unity`，或選單 **Nightfall v13 → Open title scene**。
 4. 按 Play，選擇難度，再點「開始狩獵」。
 
 WASD／方向鍵移動，戰鬥中 **1／2／3** 施放固有技能。血月用 **Tab** 開收側邊升級，**Z／X／C** 選擇；其他難度仍在暫停升級時用 **1／2／3** 選擇。Esc 收起戰地面板或暫停。
 
 ## 功能
 
+- 獨立標題場景，可選難度；暫停與結算可返回標題，重玩會重設本局資料。
+- 怪物受擊閃白、面向鏡頭的 TMP 傷害數字，以及獨立模型死亡縮小殘影；保留原本敵人物件池。
 - 血月升級先累積，不強制跳選單；手動展開側邊選項時保留走位與技能，提供有冷卻的兩秒緩速。收起再開保留原選項。
 - 三種難度：悠閒保留原本玩法；狩獵加入衝鋒、遠程敵人與反站樁咒印；血月加入扇形交火與連環封路。生效咒印內暫時不能回血，離開即恢復；沒有整體怪物數值倍率。
 - 49 個池化地面區塊、穩定障礙生成、怪物 A* 繞路。
@@ -33,6 +35,8 @@ WASD／方向鍵移動，戰鬥中 **1／2／3** 施放固有技能。血月用 
 ## 文件與驗證
 
 - [完整專案說明、操作與架構](README_NIGHTFALL.md)
+- [12/14 兩份教材逐頁對照與設定](Documentation/CourseCoverage_v13.md)
+- [v13 本輪驗證索引](NightfallVerification/V13/Validation-summary.json)
 - [12/7 教材、影片抽查、能力安裝與權重說明](Documentation/CourseCoverage_v12.md)
 - [v12 本輪驗證索引](NightfallVerification/V12/Validation-summary.json)
 - [v10 難度規則與閃避方式](Documentation/Difficulty_v10.md)

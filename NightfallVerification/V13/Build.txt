@@ -1,0 +1,3 @@
+December 14: independent title, scene navigation, pooled damage feedback, TMP numbers and pure visual death ghosts.
+Assets/Nightfall/Lessons/Generated/Nightfall_Title_v13.unity
+Assets/Nightfall/Lessons/Generated/Nightfall_v13.unity

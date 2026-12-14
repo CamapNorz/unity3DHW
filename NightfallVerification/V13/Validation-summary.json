@@ -1,0 +1,74 @@
+{
+  "version": "v13",
+  "date": "2026-12-14",
+  "unity": "6000.6.2f1",
+  "passed": 355,
+  "failed": 0,
+  "reports": [
+    {
+      "file": "Course1214-20261214-095757.txt",
+      "passed": 21,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "SceneJourney-20261214-100130.txt",
+      "passed": 12,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1207-20261214-095928.txt",
+      "passed": 44,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1109-20261214-095929.txt",
+      "passed": 34,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Arsenal-20261214-095932.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Course1130-20261214-095946.txt",
+      "passed": 48,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "UpgradeFlow-20261214-095948.txt",
+      "passed": 28,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "Difficulty-20261214-095953.txt",
+      "passed": 33,
+      "failed": 0,
+      "complete": true
+    },
+    {
+      "file": "PlayMode-20261214-100038.txt",
+      "passed": 87,
+      "failed": 0,
+      "complete": true
+    }
+  ],
+  "scope": "Controlled Play Mode, real scene transitions and brief manual UI check. No full five-minute natural survival or standalone build validation.",
+  "setupNote": "Initial build stopped while official bundled TMP Essentials imported asynchronously. Successful subsequent build and all completed runtime reports retained.",
+  "startupScene": "Assets/Nightfall/Lessons/Generated/Nightfall_Title_v13.unity",
+  "preservedPreexistingChanges": [
+    "Assets/Resources/DOTweenSettings.asset",
+    "NightfallVerification/V08/Command-status.txt",
+    "NightfallVerification/V09/Command-status.txt",
+    "NightfallVerification/V10/Command-status.txt",
+    "NightfallVerification/V11/Command-status.txt",
+    "NightfallVerification/V11/Preview-20261207-115939.png"
+  ]
+}

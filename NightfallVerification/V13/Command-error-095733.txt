@@ -1,0 +1,3 @@
+System.InvalidOperationException: TMP Essentials font is required
+  at Nightfall.Lessons.Editor.NightfallCourse1214Builder.Build () [0x00454] in C:\Users\User\Documents\GPT6 for unity\hw1005\Assets\Nightfall\Lessons\Editor\NightfallCourse1214Builder.cs:104 
+  at Nightfall.Lessons.Editor.NightfallCourse1214Builder.Poll () [0x00350] in C:\Users\User\Documents\GPT6 for unity\hw1005\Assets\Nightfall\Lessons\Editor\NightfallCourse1214Builder.cs:42 

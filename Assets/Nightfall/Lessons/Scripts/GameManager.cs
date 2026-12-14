@@ -24,6 +24,7 @@ public sealed class GameManager : MonoBehaviour
     private readonly HashSet<EnemyUnit> enemies = new();
 
     public PlayerUnit Player => player;
+    public int KillCount { get; private set; }
     public int EnemyCount => enemies.Count;
     public IEnumerable<EnemyUnit> Enemies => enemies;
     public bool IsGameOver { get; private set; }
@@ -103,6 +104,7 @@ public sealed class GameManager : MonoBehaviour
             return;
         }
 
+        KillCount++;
         player.AddExperience(ExperiencePerEnemy);
         Debug.Log($"擊殺 {enemy.name}，獲得 {ExperiencePerEnemy} EXP。", this);
     }

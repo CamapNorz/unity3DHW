@@ -1,0 +1,14 @@
+Title-game-pause-result scene journey
+PASS Build index zero opens independent title without gameplay manager
+PASS Title selects tactical Blood Moon difficulty
+PASS Start button loads gameplay and starts battle exactly once
+PASS Fresh battle tracks a valid kill
+PASS Manual pause displays native UGUI panel at timescale zero
+PASS Pause return unloads gameplay and restores title time
+PASS Second title entry resets kills, experience and health
+PASS Death opens result and freezes gameplay
+PASS Result displays kill count and battle time
+PASS Result restart reloads a clean gameplay welcome
+PASS Full scene loop returns to functional title
+PASS No scene journey runtime errors
+COMPLETE

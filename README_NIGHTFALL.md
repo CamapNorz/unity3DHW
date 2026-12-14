@@ -1,13 +1,13 @@
 # NIGHTFALL 暗夜生還者
 
-更新日期：2026-12-07。主專案：`hw1005`。目前遊玩版本：**v12**。
+更新日期：2026-12-14。主專案：`hw1005`。目前遊玩版本：**v13**。
 
 這是一個 Unity 6 的 3D 生存遊戲。玩家在持續生成的墓園地圖移動，自動攻擊敵人，擊殺後獲得經驗，從三個選項選擇升級，並用數字鍵施放固有技能。生存五分鐘後出現夜之領主，擊敗頭目獲勝，玩家死亡則結算。
 
 ## 開啟與執行
 
 1. 在 Unity Hub 開啟本資料夾 `hw1005`，使用 **Unity 6000.6.2f1**。
-2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_v12.unity`，或選 Unity 選單 **Nightfall v12 → Open updated scene**。
+2. 開啟 `Assets/Nightfall/Lessons/Generated/Nightfall_Title_v13.unity`，或選 Unity 選單 **Nightfall v13 → Open title scene**。
 3. 按 Play，在開始畫面選難度，再點「開始狩獵」或按 Enter。
 4. 若鍵盤沒有反應，先點 Game 視窗取得焦點。
 
@@ -16,6 +16,8 @@
 這份文件介紹 `hw1005／NIGHTFALL`；同工作區的 `hw1012／Last Signal` 是另一個專案。
 
 ## 操作
+
+v13 新增獨立標題場景、受擊閃白、3D TMP 傷害數字與獨立死亡殘影。暫停或結算時可點「返回標題」，在標題重新選擇難度；Build Profiles 的第 0 個場景已設為標題。教材逐頁對照見 [12/14 整合說明](Documentation/CourseCoverage_v13.md)。直接開啟遊戲場景仍有原本的開始畫面。
 
 | 操作 | 按鍵／介面 |
 |---|---|

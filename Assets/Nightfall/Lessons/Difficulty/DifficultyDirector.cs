@@ -13,6 +13,8 @@ namespace Nightfall.Lessons
             "遠程咒術師、衝鋒者登場。\n停留原地會引來咒印；看見紅圈請離開。\n生效咒印內無法回血，離開即恢復。",
             "扇形咒彈與預判衝鋒交錯進攻。\n移動中也會出現連環咒印，請留意側向出口。\n生效咒印內無法回血，離開即恢復。"};
         static HuntDifficulty retained;
+        public static HuntDifficulty Preferred=>retained;
+        public static void SetPreferred(HuntDifficulty value){if(System.Enum.IsDefined(typeof(HuntDifficulty),value))retained=value;}
         public HuntDifficulty Selected { get; private set; }
         public int MarksCreated { get; private set; }
         public int BoltsCreated { get; private set; }
